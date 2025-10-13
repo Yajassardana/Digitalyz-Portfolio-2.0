@@ -4,7 +4,7 @@ import { useState } from "react";
 export default function CTASection() {
   const [activeTab, setActiveTab] = useState<"call" | "form">("call");
   return (
-    <section id="contact" className="w-full px-6 py-24 sm:py-32 md:py-40 lg:py-48 border-t">
+    <section id="contact" className="w-full px-6 py-24 sm:py-32 md:py-40 lg:py-48">
       <div className="max-w-7xl mx-auto">
         {/* Heading and subheading */}
         <div className="max-w-3xl">
