@@ -49,7 +49,7 @@ export default function CTASection() {
             className={`${activeTab === "call" ? "block" : "hidden"}`}
           >
             <div className="rounded-lg overflow-hidden bg-[color:var(--background)]">
-              <div id="my-cal-inline-30min" className="w-full h-[600px]" />
+              <div id="my-cal-inline-30min" className="w-full h-[70vh] sm:h-[600px]" />
             </div>
           </div>
 
@@ -61,7 +61,7 @@ export default function CTASection() {
             className={`${activeTab === "form" ? "block" : "hidden"}`}
           >
             <div className="border rounded-lg overflow-hidden bg-[color:var(--background)]">
-              <div className="w-full h-[600px]">
+              <div className="w-full h-[70vh] sm:h-[600px]">
                 <iframe
                   title="Optional Tally form"
                   src="about:blank"

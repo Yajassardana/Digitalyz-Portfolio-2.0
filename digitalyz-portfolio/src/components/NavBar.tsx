@@ -23,21 +23,22 @@ export default function NavBar() {
       }
     >
       <div className="max-w-6xl mx-auto">
-        {/* Dynamic-Island floating pill container (desktop on scroll) */}
-        <div className={"hidden md:block transition-all " + (isScrolled ? "py-2" : "") }>
+        {/* Dynamic-Island floating pill container (desktop). Always rendered for smooth transitions */}
+        <div className={"hidden md:block transition-all duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] " + (isScrolled ? "py-2" : "py-0") }>
           <div
             className={
-              "transition-all " +
+              "transition-all duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] " +
               (isScrolled
                 ? "mx-auto max-w-3xl rounded-full backdrop-blur supports-[backdrop-filter]:bg-[#1d1c1b]/70 bg-[#1d1c1b] shadow-[0_4px_24px_rgba(0,0,0,0.25)] ring-1 ring-[#2a2927]"
-                : "")
+                : "mx-auto max-w-6xl rounded-none bg-transparent ring-0 shadow-none")
             }
           >
             <div
               className={
                 (isScrolled
                   ? "grid grid-cols-[auto_1fr_auto] items-center gap-4 px-4 py-2"
-                  : "flex justify-between") + " transition-all"
+                  : "grid grid-cols-[auto_1fr_auto] items-center gap-8 px-2 py-3") +
+                " transition-all duration-500 ease-[cubic-bezier(0.22,1,0.36,1)]"
               }
             >
           {/* Left: Logo */}
@@ -60,8 +61,8 @@ export default function NavBar() {
           {/* Middle: Nav Links (desktop) */}
           <ul
             className={
-              "hidden md:flex items-center text-sm font-medium transition-all " +
-              (isScrolled ? "gap-4 justify-self-center" : "gap-8")
+              "hidden md:flex items-center text-sm font-medium transition-all duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] " +
+              (isScrolled ? "gap-4 justify-self-center" : "gap-8 justify-self-center")
             }
           >
             <li>
@@ -82,11 +83,11 @@ export default function NavBar() {
           </ul>
 
           {/* Right: CTA (desktop) */}
-          <div className={"hidden md:block " + (isScrolled ? "justify-self-end" : "") }>
+          <div className={"hidden md:block transition-all duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] " + (isScrolled ? "justify-self-end" : "justify-self-end") }>
             <a
               href="#contact"
               className={
-                "inline-flex items-center justify-center rounded-md px-4 py-2 text-sm font-semibold transition-colors " +
+                "inline-flex items-center justify-center rounded-md px-4 py-2 text-sm font-semibold transition-all duration-500 " +
                 "bg-[#ffffeb] text-[#1d1c1b] hover:opacity-90 " +
                 (isScrolled ? "md:px-3 md:py-1.5" : "")
               }
@@ -167,14 +168,7 @@ export default function NavBar() {
           </button>
         </div>
 
-        {/* Dynamic Island container visual (desktop) */}
-        {isScrolled && (
-          <div className="hidden md:block">
-            <div className="pointer-events-none -mt-2 mb-2 flex justify-center">
-              <div className="pointer-events-auto rounded-full bg-[#1d1c1b]/0" />
-            </div>
-          </div>
-        )}
+        {/* Removed extra decorative block to avoid abrupt switch */}
 
         {/* Mobile: Collapsible menu */}
         {isMenuOpen && (

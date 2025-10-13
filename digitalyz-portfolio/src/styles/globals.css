@@ -38,6 +38,17 @@ html.theme-invert {
   --foreground: #1d1c1b;
 }
 
+/* Per-section theming using data-theme attribute */
+section[data-theme="normal"] {
+  background: var(--background);
+  color: var(--foreground);
+}
+
+section[data-theme="inverted"] {
+  background: var(--foreground);
+  color: var(--background);
+}
+
 /* Testimonials: pinned horizontal galleries with scroll-linked animation */
 .testimonials-section {
   /* length controls how far the horizontal tracks travel */
@@ -73,6 +84,21 @@ html.theme-invert {
   animation-timeline: --testimonials;
   animation-fill-mode: both;
   animation-timing-function: linear;
+}
+
+/* Responsive tuning for very small screens */
+@media (max-width: 480px) {
+  .testimonials-section {
+    height: 180vh; /* slightly shorter scroll on tiny screens */
+    padding: 0 4vw;
+  }
+  .testimonials-track {
+    grid-auto-columns: min(22rem, 88vw);
+    gap: .9rem;
+  }
+  .testimonial-card {
+    padding: .9rem 1rem;
+  }
 }
 
 /* Top row moves left as you scroll down */

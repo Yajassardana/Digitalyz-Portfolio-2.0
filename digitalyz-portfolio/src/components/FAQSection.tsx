@@ -118,7 +118,7 @@ function AccordionPanel({
       id={labelledBy.replace("button", "panel")}
       role="region"
       aria-labelledby={labelledBy}
-      className="overflow-hidden will-change-[height,opacity] transition-[height,opacity] duration-500 ease-out"
+      className="overflow-hidden will-change-[height,opacity] transition-[height,opacity] duration-300 ease-out"
       style={{ height: expanded ? inlineHeight : "0px", opacity: expanded ? 1 : 0.02 }}
     >
       <div ref={contentRef} className="pt-4 md:pt-5 pr-8 text-base md:text-lg opacity-90 max-w-4xl">
@@ -159,7 +159,7 @@ export default function FAQSection() {
                   aria-expanded={expanded}
                   aria-controls={panelId}
                   onClick={() => toggle(index)}
-                  className="w-full text-left flex items-center gap-4 md:gap-6 justify-between focus:outline-none group"
+                  className="w-full text-left flex items-center gap-4 md:gap-6 justify-between focus:outline-none group rounded-lg -mx-2 px-2 will-change-transform transition-transform duration-300 ease-out hover:scale-[1.03] md:hover:scale-[1.04] focus-visible:scale-[1.02] focus-visible:ring-2 focus-visible:ring-[color:var(--foreground)]/30"
                 >
                   <span className="flex-1 text-2xl sm:text-3xl md:text-4xl leading-tight">
                     {item.question}

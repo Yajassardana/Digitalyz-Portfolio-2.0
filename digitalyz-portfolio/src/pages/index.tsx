@@ -19,10 +19,10 @@ export default function Home() {
         <OurProjects />
       </section>
       <section data-theme="normal">
-        <Testimonials />
+        <WhyChooseDigitalyz />
       </section>
       <section data-theme="inverted">
-        <WhyChooseDigitalyz />
+        <Testimonials />
       </section>
       <section data-theme="normal">
         <FAQSection />
