@@ -11,13 +11,28 @@ export default function Home() {
   return (
     <div className="min-h-screen">
       <NavBar />
-      <HeroSection />
-      <OurProjects />
-      <Testimonials />
-      <WhyChooseDigitalyz />
-      <FAQSection />
-      <CTASection />
-      <FinalSection />
+      {/* Mark alternating themes using data-theme. 'normal' uses default; 'inverted' flips. */}
+      <section data-theme="normal">
+        <HeroSection />
+      </section>
+      <section data-theme="inverted">
+        <OurProjects />
+      </section>
+      <section data-theme="normal">
+        <Testimonials />
+      </section>
+      <section data-theme="inverted">
+        <WhyChooseDigitalyz />
+      </section>
+      <section data-theme="normal">
+        <FAQSection />
+      </section>
+      <section data-theme="inverted">
+        <CTASection />
+      </section>
+      <section data-theme="normal">
+        <FinalSection />
+      </section>
     </div>
   );
 }

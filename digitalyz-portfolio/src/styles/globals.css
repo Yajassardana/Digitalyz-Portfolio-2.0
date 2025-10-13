@@ -24,3 +24,16 @@ body {
   color: var(--foreground);
   font-family: Arial, Helvetica, sans-serif;
 }
+
+/* Smoothly animate theme flips based on CSS variables */
+html, body, #__next {
+  transition: background-color 400ms ease, color 400ms ease;
+}
+
+/* Root theme state (default) already defined via --background/--foreground */
+
+/* Inverted theme state. Applying .theme-invert on html will flip colors site-wide */
+html.theme-invert {
+  --background: #ffffeb;
+  --foreground: #1d1c1b;
+}
