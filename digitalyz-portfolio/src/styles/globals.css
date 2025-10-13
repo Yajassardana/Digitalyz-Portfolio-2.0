@@ -3,6 +3,8 @@
 :root {
   --background: #1d1c1b;
   --foreground: #ffffeb;
+  --background-light: #ffffeb;
+  --foreground-light: #1d1c1b;
 }
 
 @theme inline {
@@ -23,139 +25,11 @@ body {
   background: var(--background);
   color: var(--foreground);
   font-family: Arial, Helvetica, sans-serif;
-}
-
-/* Smoothly animate theme flips based on CSS variables */
-html, body, #__next {
   transition: background-color 400ms ease, color 400ms ease;
 }
 
-/* Root theme state (default) already defined via --background/--foreground */
-
-/* Inverted theme state. Applying .theme-invert on html will flip colors site-wide */
-html.theme-invert {
-  --background: #ffffeb;
-  --foreground: #1d1c1b;
-}
-
-/* Per-section theming using data-theme attribute */
-section[data-theme="normal"] {
-  background: var(--background);
-  color: var(--foreground);
-}
-
-section[data-theme="inverted"] {
-  background: var(--foreground);
-  color: var(--background);
-}
-
-/* Testimonials: pinned horizontal galleries with scroll-linked animation */
-.testimonials-section {
-  /* length controls how far the horizontal tracks travel */
-  height: 220vh;
-  padding: 0 6vw;
-  display: block;
-  view-timeline-name: --testimonials;
-  view-timeline-axis: block;
-}
-
-.testimonials-sticky {
-  position: sticky;
-  top: 0;
-  min-height: 100vh;
-  display: grid;
-  grid-template-rows: auto auto auto;
-  gap: 0;
-  align-content: start;
-}
-
-.testimonials-viewport {
-  overflow: hidden;
-}
-
-.testimonials-track {
-  display: grid;
-  grid-auto-flow: column;
-  grid-auto-columns: min(28rem, 85vw);
-  gap: 1.2rem;
-  list-style: none;
-  margin: 0;
-  padding: 0;
-  animation-timeline: --testimonials;
-  animation-fill-mode: both;
-  animation-timing-function: linear;
-}
-
-/* Responsive tuning for very small screens */
-@media (max-width: 480px) {
-  .testimonials-section {
-    height: 180vh; /* slightly shorter scroll on tiny screens */
-    padding: 0 4vw;
-  }
-  .testimonials-track {
-    grid-auto-columns: min(22rem, 88vw);
-    gap: .9rem;
-  }
-  .testimonial-card {
-    padding: .9rem 1rem;
-  }
-}
-
-/* Top row moves left as you scroll down */
-.testimonials-track--top {
-  animation-name: testimonials-slide-left;
-  animation-range: entry 0% exit 100%;
-  /* spacing from heading */
-  margin-bottom: 16px;
-}
-
-/* Bottom row moves right for a subtle counter-motion */
-.testimonials-track--bottom {
-  animation-name: testimonials-slide-right;
-  animation-range: entry 0% exit 100%;
-  /* spacing from heading */
-  margin-top: 16px;
-}
-
-@keyframes testimonials-slide-left {
-  from { transform: translateX(0%); }
-  to   { transform: translateX(-50%); }
-}
-
-@keyframes testimonials-slide-right {
-  from { transform: translateX(0%); }
-  to   { transform: translateX(50%); }
-}
-
-.testimonial-card {
-  background: color-mix(in oklab, var(--foreground) 8%, var(--background));
-  border: 1px solid color-mix(in oklab, var(--foreground) 12%, transparent);
-  border-radius: 0;
-  padding: 1.1rem 1.2rem;
-  display: grid;
-  gap: .6rem;
-}
-
-.testimonial-quote {
-  font-size: clamp(1rem, 2.2vw, 1.25rem);
-  line-height: 1.3;
-  margin: 0;
-}
-
-.testimonial-author {
-  font-size: .9rem;
-  opacity: .75;
-}
-
-.testimonials-heading {
-  display: grid;
-  place-items: center;
-}
-
-.testimonials-title {
-  font-size: clamp(2rem, 6vw, 4.5rem);
-  line-height: .95;
-  text-align: center;
-  margin: 0;
-  font-weight: 700;
+/* Light theme toggled on body */
+body.theme-light {
+  --background: var(--background-light);
+  --foreground: var(--foreground-light);
 }

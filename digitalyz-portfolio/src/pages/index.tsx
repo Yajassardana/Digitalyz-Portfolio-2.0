@@ -6,33 +6,73 @@ import WhyChooseDigitalyz from "@/components/WhyChooseDigitalyz";
 import FAQSection from "@/components/FAQSection";
 import CTASection from "@/components/CTASection";
 import FinalSection from "@/components/FinalSection";
+import { useEffect } from "react";
 
 export default function Home() {
+  useEffect(() => {
+    const root = document.getElementById("page-root");
+    if (!root) return;
+
+    const sections = Array.from(root.querySelectorAll<HTMLElement>("[data-theme]"));
+    if (sections.length === 0) return;
+
+    // Ensure default theme is dark (Hero)
+    document.body.classList.remove("theme-light");
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        // Find the entry covering at least 50% of viewport with highest ratio
+        let candidate: IntersectionObserverEntry | null = null;
+        for (const entry of entries) {
+          if (entry.isIntersecting && entry.intersectionRatio >= 0.5) {
+            if (!candidate || entry.intersectionRatio > candidate.intersectionRatio) {
+              candidate = entry;
+            }
+          }
+        }
+        const target = candidate?.target as HTMLElement | undefined;
+        if (!target) return;
+        const theme = target.getAttribute("data-theme");
+        if (theme === "light") {
+          document.body.classList.add("theme-light");
+        } else {
+          document.body.classList.remove("theme-light");
+        }
+      },
+      {
+        threshold: [0.5],
+      }
+    );
+
+    sections.forEach((el) => observer.observe(el));
+
+    return () => observer.disconnect();
+  }, []);
+
   return (
-    <div className="min-h-screen">
+    <div id="page-root" className="min-h-screen">
       <NavBar />
-      {/* Mark alternating themes using data-theme. 'normal' uses default; 'inverted' flips. */}
-      <section data-theme="normal">
+      <div data-theme="dark">
         <HeroSection />
-      </section>
-      <section data-theme="inverted">
+      </div>
+      <div data-theme="light">
         <OurProjects />
-      </section>
-      <section data-theme="normal">
-        <WhyChooseDigitalyz />
-      </section>
-      <section data-theme="inverted">
+      </div>
+      {/* <div data-theme="dark">
         <Testimonials />
-      </section>
-      <section data-theme="normal">
+      </div> */}
+      <div data-theme="light">
+        <WhyChooseDigitalyz />
+      </div>
+      <div data-theme="dark">
         <FAQSection />
-      </section>
-      <section data-theme="inverted">
+      </div>
+      <div data-theme="light">
         <CTASection />
-      </section>
-      <section data-theme="normal">
+      </div>
+      <div data-theme="dark">
         <FinalSection />
-      </section>
+      </div>
     </div>
   );
 }
