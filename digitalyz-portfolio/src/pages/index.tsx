@@ -52,7 +52,7 @@ export default function Home() {
   return (
     <div id="page-root" className="min-h-screen">
       <NavBar />
-      <div data-theme="dark">
+      <div data-theme="dark" className="min-h-screen">
         <HeroSection />
       </div>
       <div data-theme="light">
