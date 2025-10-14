@@ -7,6 +7,7 @@ import FAQSection from "@/components/FAQSection";
 import CTASection from "@/components/CTASection";
 import FinalSection from "@/components/FinalSection";
 import ChallengesStatement from "@/components/ChallengesStatement";
+import WhoWeAre from "@/components/WhoWeAre";
 import { useEffect } from "react";
 
 export default function Home() {
@@ -55,6 +56,9 @@ export default function Home() {
       <NavBar />
       <div data-theme="dark" className="min-h-screen">
         <HeroSection />
+      </div>
+      <div data-theme="light">
+        <WhoWeAre />
       </div>
       <div data-theme="light">
         <OurProjects />
