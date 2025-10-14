@@ -8,6 +8,8 @@ import CTASection from "@/components/CTASection";
 import FinalSection from "@/components/FinalSection";
 import ChallengesStatement from "@/components/ChallengesStatement";
 import WhoWeAre from "@/components/WhoWeAre";
+import BuildItLikeOurs from "@/components/BuildItLikeOurs";
+import Footer from "@/components/Footer";
 import { useEffect } from "react";
 
 export default function Home() {
@@ -72,6 +74,9 @@ export default function Home() {
       <div data-theme="light">
         <ChallengesStatement />
       </div>
+      <div data-theme="light">
+        <BuildItLikeOurs />
+      </div>
       <div data-theme="dark">
         <FAQSection />
       </div>
@@ -81,6 +86,7 @@ export default function Home() {
       <div data-theme="dark">
         <FinalSection />
       </div>
+      <Footer />
     </div>
   );
 }

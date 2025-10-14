@@ -5,8 +5,30 @@ import { useEffect, useMemo, useRef, useState } from "react";
 export default function OurProjects() {
   const imageSrc = "/globe.svg"; // placeholder; replace with real screenshots per project
   const ctaHref = "#";
-  const titles = useMemo(() => ["ScheduleX", "Vyaapti", "RealEase", "Green Portfolio"], []);
+  // const titles = useMemo(() => ["ScheduleX", "Vyaapti", "RealEase", "Green Portfolio"], []);
   const backgrounds = useMemo(() => ["#0184f1", "#99cdf9", "#004278", "#339cf3"], []);
+  const projects = useMemo(() => [
+    {
+      title: "ScheduleX",
+      image: "/assets/ScheduleX.png",
+      href: "#",
+    },
+    {
+      title: "Green Portfolio",
+      image: "/assets/GreenPortfolio.png",
+      href: "#",
+    },
+    {
+      title: "Vyaapti",
+      image: "/vyaapti.png",
+      href: "#",
+    },
+    {
+      title: "RealEase",
+      image: "/realease.png",
+      href: "#",
+    },
+  ], []);
 
   const [activeIndex, setActiveIndex] = useState(0);
   const stepsRef = useRef<HTMLDivElement | null>(null);
@@ -18,7 +40,7 @@ export default function OurProjects() {
     const compute = () => {
       const section = sectionRef.current;
       if (!section) return;
-      const stepCount = titles.length;
+      const stepCount = projects.length;
       const rect = section.getBoundingClientRect();
       const viewportH = window.innerHeight || 1;
       const sectionTop = window.scrollY + rect.top;
@@ -46,7 +68,7 @@ export default function OurProjects() {
       window.removeEventListener("scroll", onScroll);
       window.removeEventListener("resize", onScroll);
     };
-  }, [titles.length]);
+  }, [projects.length]);
 
   return (
     <section id="our-work" ref={sectionRef} className="w-full text-white">
@@ -60,23 +82,23 @@ export default function OurProjects() {
 
             {/* Layered cards that transition in-place */}
             <div className="relative min-h-[520px]">
-              {titles.map((title, idx) => {
+              {projects.map((project, idx) => {
                 const isActive = idx === activeIndex;
                 const translate = isActive ? "translate-y-0" : "translate-y-6";
                 const scale = isActive ? "scale-100" : "scale-95";
                 const opacity = isActive ? "opacity-100" : "opacity-0";
 
                 return (
-                  <div key={title} className={`absolute inset-0 grid place-items-center transition-all duration-500 ease-out will-change-transform ${translate} ${scale} ${opacity}`} aria-hidden={!isActive}>
+                  <div key={project.title} className={`absolute inset-0 grid place-items-center transition-all duration-500 ease-out will-change-transform ${translate} ${scale} ${opacity}`} aria-hidden={!isActive}>
                     {/* Project name behind the image, top-left */}
                     <h2 className="pointer-events-none select-none absolute -top-12 left-1 text-[14vw] md:text-[140px] font-semibold leading-none text-black/20 z-0">
-                      {title}
+                      {project.title}
                     </h2>
                     <div className="relative z-10 w-full max-w-2xl md:max-w-3xl rounded-2xl overflow-hidden shadow-2xl mt-16 md:mt-24">
                       <div className="absolute inset-0 pointer-events-none" style={{ boxShadow: "0 40px 120px rgba(0,0,0,0.35)" }} />
                       <div className="relative bg-black/90">
                         <div className="relative w-full aspect-[16/9]">
-                          <Image src={imageSrc} alt={title} fill sizes="(min-width: 1024px) 35vw, (min-width: 640px) 60vw, 85vw" className="object-cover" />
+                          <Image src={project.image} alt={project.title} fill sizes="(min-width: 1024px) 35vw, (min-width: 640px) 60vw, 85vw" className="object-cover" />
                         </div>
                       </div>
                     </div>
@@ -94,7 +116,7 @@ export default function OurProjects() {
 
         {/* Scroll steps placed after sticky so distance is consumed while pinned */}
         <div ref={stepsRef} aria-hidden className="pointer-events-none">
-          {titles.map((_, idx) => (
+          {projects.map((_, idx) => (
             <div key={idx} data-step={idx} className="h-[100vh]" />
           ))}
         </div>
