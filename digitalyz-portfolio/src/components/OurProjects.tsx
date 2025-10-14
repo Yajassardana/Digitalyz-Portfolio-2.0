@@ -3,7 +3,6 @@ import { useEffect, useMemo, useRef, useState } from "react";
 
 // Single full-screen project hero matching the reference
 export default function OurProjects() {
-  const imageSrc = "/globe.svg"; // placeholder; replace with real screenshots per project
   const ctaHref = "#";
   // const titles = useMemo(() => ["ScheduleX", "Vyaapti", "RealEase", "Green Portfolio"], []);
   const backgrounds = useMemo(() => ["#0184f1", "#99cdf9", "#004278", "#339cf3"], []);
