@@ -28,6 +28,36 @@ body {
   transition: background-color 400ms ease, color 400ms ease;
 }
 
+html:focus-within {
+  scroll-behavior: smooth;
+}
+
+/* Sticky CTA attention pulse (subtle) */
+@keyframes stickycta-pulse {
+  0% {
+    transform: translateY(0) scale(1);
+    box-shadow: 0 8px 24px rgba(0,0,0,0.3);
+  }
+  50% {
+    transform: translateY(-2px) scale(1.04);
+    box-shadow: 0 12px 28px rgba(0,0,0,0.35);
+  }
+  100% {
+    transform: translateY(0) scale(1);
+    box-shadow: 0 8px 24px rgba(0,0,0,0.3);
+  }
+}
+
+.stickycta-attention {
+  animation: stickycta-pulse 2.2s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .stickycta-attention {
+    animation: none;
+  }
+}
+
 /* Light theme toggled on body */
 body.theme-light {
   --background: var(--background-light);

@@ -1,6 +1,6 @@
 export default function WhoWeAre() {
   return (
-    <section className="w-full px-6 py-20 sm:py-24 md:py-28 overflow-x-hidden">
+    <section id="who-we-are" className="w-full px-6 py-20 sm:py-24 md:py-28 overflow-x-hidden">
       <div className="max-w-7xl mx-auto grid grid-cols-12 gap-10 md:gap-20 lg:gap-28 xl:gap-32">
         {/* Left: Section label */}
         <div className="col-span-12 sm:col-span-3 md:col-span-3 lg:col-span-3 xl:col-span-3 min-w-0">

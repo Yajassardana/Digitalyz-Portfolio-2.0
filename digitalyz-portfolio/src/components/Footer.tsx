@@ -4,7 +4,10 @@ const Footer: React.FC = () => {
   return (
     <footer className="py-6 text-center text-sm">
       <p>
-        © 2025 Digitalyz. All rights reserved. Built with passion for excellence.
+        © 2025 Digitalyz. All rights reserved. {" "}
+        <span className="whitespace-nowrap sm:whitespace-normal">
+          Built with passion for excellence.
+        </span>
       </p>
     </footer>
   );

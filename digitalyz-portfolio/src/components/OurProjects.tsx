@@ -105,7 +105,6 @@ export default function OurProjects() {
 
                     <div className="mt-8 md:mt-12 flex items-center justify-center gap-4">
                       <a href={ctaHref} className="inline-flex items-center justify-center rounded-md px-5 py-2.5 text-sm font-semibold bg-black text-white/95 ring-1 ring-black/20 hover:opacity-90">View project</a>
-                      <a href="#projects" className="text-sm underline underline-offset-4">View all projects</a>
                     </div>
                   </div>
                 );
