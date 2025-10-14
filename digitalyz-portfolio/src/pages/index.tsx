@@ -6,6 +6,7 @@ import WhyChooseDigitalyz from "@/components/WhyChooseDigitalyz";
 import FAQSection from "@/components/FAQSection";
 import CTASection from "@/components/CTASection";
 import FinalSection from "@/components/FinalSection";
+import ChallengesStatement from "@/components/ChallengesStatement";
 import { useEffect } from "react";
 
 export default function Home() {
@@ -55,14 +56,17 @@ export default function Home() {
       <div data-theme="dark" className="min-h-screen">
         <HeroSection />
       </div>
-      <div data-theme="dark">
+      <div data-theme="light">
         <OurProjects />
       </div>
       {/* <div data-theme="dark">
         <Testimonials />
       </div> */}
-      <div data-theme="light">
+      <div data-theme="dark">
         <WhyChooseDigitalyz />
+      </div>
+      <div data-theme="light">
+        <ChallengesStatement />
       </div>
       <div data-theme="dark">
         <FAQSection />

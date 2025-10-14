@@ -1,0 +1,150 @@
+"use client";
+import { useEffect, useMemo, useRef, useState } from "react";
+
+type CardItem = {
+  heading: string;
+  body: string;
+};
+
+function clamp01(value: number): number {
+  if (value < 0) return 0;
+  if (value > 1) return 1;
+  return value;
+}
+
+export default function ChallengesStatement() {
+  const sectionRef = useRef<HTMLElement | null>(null);
+  const [progress, setProgress] = useState<number>(0);
+
+  const cards: CardItem[] = useMemo(
+    () => [
+      {
+        heading: "Hiring is Hard",
+        body:
+        "Building an in-house team takes time, budget, and luck. Finding engineers who are senior, full-stack, and product-minded? Even harder."
+      },
+      {
+        heading: "Product and Engineering Don’t Always Speak the Same Language",
+        body:
+        "You know what you want to build — but translating that into scalable systems can be messy. The gap between vision and implementation slows everything down."
+      },
+      {
+        heading: "Integrations Turn Messy, Fast",
+        body:
+        "As your product grows, so does the complexity — APIs, data pipelines, infra, monitoring, security. Every new layer adds friction if it’s not architected right from the start."
+      },
+      {
+        heading: "Performance Slips as You Scale",
+        body:
+        "Every feature adds weight — slower loads, more errors, frustrated users. What once felt sleek starts to feel sluggish, and your product experience begins to suffer."
+      },
+    ],
+    []
+  );
+
+  useEffect(() => {
+    const node = sectionRef.current;
+    if (!node) return;
+
+    const update = () => {
+      const rect = node.getBoundingClientRect();
+      const viewportHeight = window.innerHeight || document.documentElement.clientHeight;
+
+      const start = Math.min(viewportHeight, Math.max(0, viewportHeight - rect.top));
+      const totalScrollable = rect.height + viewportHeight; // enter top to leave bottom
+      const raw = (viewportHeight - rect.top) / totalScrollable;
+      setProgress(clamp01(raw));
+    };
+
+    update();
+    window.addEventListener("scroll", update, { passive: true });
+    window.addEventListener("resize", update);
+    return () => {
+      window.removeEventListener("scroll", update);
+      window.removeEventListener("resize", update);
+    };
+  }, []);
+
+  return (
+    <section ref={sectionRef} className="w-full px-6 py-24 sm:py-28 md:py-32">
+      <div className="max-w-7xl mx-auto grid grid-cols-12 gap-6 md:gap-10">
+        {/* Left: Vertical progress bar */}
+        <div className="col-span-1 hidden sm:block">
+          <div className="relative h-full">
+            <div className="sticky top-24 h-[70vh] w-1 rounded-full overflow-hidden"
+              style={{ backgroundColor: "color-mix(in srgb, var(--foreground) 20%, transparent)" }}
+            >
+              <div
+                className="w-full h-0 rounded-full"
+                style={{
+                  height: `${Math.round(progress * 100)}%`,
+                  backgroundColor: "var(--foreground)",
+                  transition: "height 200ms linear",
+                }}
+              />
+            </div>
+          </div>
+        </div>
+
+        {/* Right: Heading and Cards */}
+        <div className="col-span-12 sm:col-span-11">
+          <h2 className="text-left uppercase leading-[0.9] font-medium text-5xl sm:text-6xl md:text-7xl lg:text-8xl xl:text-[120px] tracking-tight mb-10 md:mb-14">
+            Your Biggest Challenges Don't Scare Us
+          </h2>
+
+          <ul
+            className="divide-y"
+            style={{ borderColor: "color-mix(in srgb, var(--foreground) 18%, transparent)" }}
+          >
+            {cards.map((card, index) => (
+              <RevealOnView key={card.heading} index={index}>
+                <article className="py-8 md:py-12">
+                  <h3 className="text-2xl md:text-3xl font-semibold mb-3 md:mb-4">{card.heading}</h3>
+                  <p className="text-base md:text-lg opacity-90">{card.body}</p>
+                </article>
+              </RevealOnView>
+            ))}
+          </ul>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+function RevealOnView({ children, index }: { children: React.ReactNode; index: number }) {
+  const ref = useRef<HTMLLIElement | null>(null);
+  const [visible, setVisible] = useState<boolean>(false);
+
+  useEffect(() => {
+    const node = ref.current;
+    if (!node) return;
+    const obs = new IntersectionObserver(
+      (entries) => {
+        for (const entry of entries) {
+          if (entry.isIntersecting) {
+            setVisible(true);
+            obs.disconnect();
+            break;
+          }
+        }
+      },
+      { threshold: 0.25 }
+    );
+    obs.observe(node);
+    return () => obs.disconnect();
+  }, []);
+
+  return (
+    <li
+      ref={ref}
+      className={`will-change-transform transition-all duration-700 ease-out ${
+        visible ? "opacity-100 blur-0 translate-y-0" : "opacity-40 blur-[2px] translate-y-6"
+      }`}
+      style={{ transitionDelay: visible ? `${index * 60}ms` : "0ms" }}
+    >
+      {children}
+    </li>
+  );
+}
+
+
