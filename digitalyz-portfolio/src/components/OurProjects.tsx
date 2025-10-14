@@ -1,132 +1,50 @@
-import { useEffect, useMemo, useRef, useState } from "react";
 import Image from "next/image";
 
-type ProjectCard = {
-  id: string;
-  client: string;
-  tagline: string;
-  imageSrc: string;
-  ctaHref?: string;
-};
-
-// Sticky, IntersectionObserver-driven cards that change as you scroll
+// Single full-screen project hero matching the reference
 export default function OurProjects() {
-  const projects: ProjectCard[] = useMemo(
-    () => [
-      { id: "p1", client: "Gazelle", tagline: "Fleet analytics dashboard redesign", imageSrc: "/globe.svg", ctaHref: "#" },
-      { id: "p2", client: "BMW", tagline: "Parts distribution center UI", imageSrc: "/window.svg", ctaHref: "#" },
-      { id: "p3", client: "Google Play", tagline: "Partner console workflows", imageSrc: "/next.svg", ctaHref: "#" },
-      { id: "p4", client: "Vercel", tagline: "Deploy pipelines & insights", imageSrc: "/vercel.svg", ctaHref: "#" },
-    ],
-    []
-  );
-
-  const [activeIndex, setActiveIndex] = useState(0);
-  const sectionRef = useRef<HTMLElement | null>(null);
-  const stepsRef = useRef<HTMLDivElement | null>(null);
-
-  useEffect(() => {
-    const stepsRoot = stepsRef.current;
-    if (!stepsRoot) return;
-    const steps = Array.from(stepsRoot.querySelectorAll<HTMLElement>("[data-step]"));
-    if (steps.length === 0) return;
-
-    const io = new IntersectionObserver(
-      (entries) => {
-        let maxRatio = -1;
-        let nextIndex = activeIndex;
-        for (const e of entries) {
-          const idxStr = e.target.getAttribute("data-step");
-          const idx = idxStr ? parseInt(idxStr, 10) : 0;
-          if (e.isIntersecting && e.intersectionRatio > maxRatio) {
-            maxRatio = e.intersectionRatio;
-            nextIndex = idx;
-          }
-        }
-        if (maxRatio >= 0 && nextIndex !== activeIndex) setActiveIndex(nextIndex);
-      },
-      {
-        // Focus detection around the center of the viewport to avoid early triggers
-        root: null,
-        rootMargin: "-40% 0px -40% 0px",
-        threshold: [0.5],
-      }
-    );
-
-    steps.forEach((s) => io.observe(s));
-    return () => io.disconnect();
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [projects.length]);
+  const project = {
+    client: "Gazelle",
+    tagline: "How a hat makes you feel is what a hat is all about.",
+    imageSrc: "/globe.svg", // placeholder; replace with real screenshot
+    ctaHref: "#",
+  };
+  const cards = Array.from({ length: 4 }, (_, i) => i);
+  const backgrounds = ["#0184f1", "#99cdf9", "#004278", "#339cf3"];
+  const titles = ["ScheduleX", "Vyaapti", "RealEase", "Green Portfolio"];
 
   return (
-    <section id="our-work" ref={sectionRef} className="w-full">
-      <div className="relative">
-        {/* Sticky viewport: content remains pinned while steps advance */}
-        <div className="sticky top-0 min-h-screen grid place-items-center px-6">
-          <div className="max-w-6xl w-full mx-auto">
-            <header className="mb-6 md:mb-10 text-center">
-              <p className="uppercase tracking-wide text-sm opacity-70">Our work</p>
+    <section id="our-work" className="w-full text-white">
+      {cards.map((i) => (
+        <div key={i} className="w-full min-h-screen grid place-items-center px-6" style={{ backgroundColor: backgrounds[i] }}>
+          <div className="max-w-6xl w-full mx-auto py-16 md:py-24">
+            <header className="w-full flex justify-center">
+              <h2 className="mt-4 md:mt-6 mb-20 md:mb-28 text-center text-2xl sm:text-4xl md:text-5xl lg:text-6xl xl:text-[72px] leading-none font-medium">
+                Our work
+              </h2>
             </header>
 
-            <div className="relative aspect-[16/9] w-full overflow-hidden ring-1 ring-[#2a2927] bg-[color-mix(in_oklab,var(--foreground)_6%,var(--background))]">
-              {projects.map((proj, idx) => {
-                const isActive = idx === activeIndex;
-                return (
-                  <div
-                    key={proj.id}
-                    className={
-                      "absolute inset-0 grid grid-rows-[1fr_auto] items-center justify-items-center transition-opacity duration-500 ease-out " +
-                      (isActive ? "opacity-100" : "opacity-0")
-                    }
-                    aria-hidden={!isActive}
-                  >
-                    <div className="w-full h-full grid place-items-center p-6">
-                      <div className="grid gap-4 text-center">
-                        <h3 className="text-4xl md:text-6xl font-semibold leading-[0.95]">{proj.client}</h3>
-                        <p className="opacity-80 text-base md:text-lg">{proj.tagline}</p>
-                      </div>
-                    </div>
-                    <div className="relative w-[72%] max-w-[800px] aspect-[16/9]">
-                      <Image
-                        src={proj.imageSrc}
-                        alt={proj.client}
-                        fill
-                        sizes="(min-width: 768px) 60vw, 80vw"
-                        className="object-contain"
-                        priority={idx === 0}
-                      />
-                    </div>
+            <div className="relative grid place-items-center">
+              {/* Project name behind the image, top-left */}
+              <h2 className="pointer-events-none select-none absolute -top-12 left-1 text-[14vw] md:text-[140px] font-semibold leading-none text-black/20 z-0">
+                {titles[i]}
+              </h2>
+              <div className="relative z-10 w-full max-w-2xl md:max-w-3xl rounded-2xl overflow-hidden shadow-2xl mt-16 md:mt-24">
+                <div className="absolute inset-0 pointer-events-none" style={{ boxShadow: "0 40px 120px rgba(0,0,0,0.35)" }} />
+                <div className="relative bg-black/90">
+                  <div className="relative w-full aspect-[16/9]">
+                    <Image src={project.imageSrc} alt={titles[i]} fill sizes="(min-width: 1024px) 35vw, (min-width: 640px) 60vw, 85vw" className="object-cover" />
                   </div>
-                );
-              })}
+                </div>
+              </div>
             </div>
 
-            <div className="mt-6 flex items-center justify-center gap-2">
-              {projects.map((_, idx) => (
-                <span
-                  key={idx}
-                  className={
-                    "h-1.5 w-8 rounded-full transition-colors " +
-                    (idx === activeIndex ? "bg-[#ffffeb]" : "bg-[#2a2927]")
-                  }
-                />
-              ))}
-            </div>
-
-            <div className="mt-6 flex items-center justify-center gap-4">
-              <a href="#contact" className="inline-flex items-center justify-center rounded-md px-4 py-2 text-sm font-semibold bg-[#ffffeb] text-[#1d1c1b] hover:opacity-90">View project</a>
-              <a href="#our-work" className="text-sm underline underline-offset-4">View all projects</a>
+            <div className="mt-8 md:mt-12 flex items-center justify-center gap-4">
+              <a href={project.ctaHref} className="inline-flex items-center justify-center rounded-md px-5 py-2.5 text-sm font-semibold bg-black text-white/95 ring-1 ring-black/20 hover:opacity-90">View project</a>
+              <a href="#projects" className="text-sm underline underline-offset-4">View all projects</a>
             </div>
           </div>
         </div>
-
-        {/* Scroll steps placed AFTER sticky so distance is consumed while pinned */}
-        <div ref={stepsRef} aria-hidden className="pointer-events-none">
-          {projects.map((p, idx) => (
-            <div key={p.id} data-step={idx} className="h-[100vh]" />
-          ))}
-        </div>
-      </div>
+      ))}
     </section>
   );
 }

@@ -55,7 +55,7 @@ export default function Home() {
       <div data-theme="dark" className="min-h-screen">
         <HeroSection />
       </div>
-      <div data-theme="light">
+      <div data-theme="dark">
         <OurProjects />
       </div>
       {/* <div data-theme="dark">
