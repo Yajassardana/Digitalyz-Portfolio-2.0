@@ -66,7 +66,7 @@ export default function ChallengesStatement() {
   }, []);
 
   return (
-    <section ref={sectionRef} className="w-full px-6 py-24 sm:py-28 md:py-32">
+    <section id="challenges-statement" ref={sectionRef} className="w-full px-6 py-24 sm:py-28 md:py-32">
       <div className="max-w-7xl mx-auto grid grid-cols-12 gap-6 md:gap-10">
         {/* Left: Vertical progress bar */}
         <div className="col-span-1 hidden sm:block">

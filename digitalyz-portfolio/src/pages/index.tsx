@@ -1,15 +1,15 @@
 import NavBar from "@/components/NavBar";
 import HeroSection from "@/components/HeroSection";
+import WhoWeAre from "@/components/WhoWeAre";
+import ChallengesStatement from "@/components/ChallengesStatement";
+import BuildItLikeOurs from "@/components/BuildItLikeOurs";
 import OurProjects from "@/components/OurProjects";
-import Testimonials from "@/components/Testimonials";
-import WhyChooseDigitalyz from "@/components/WhyChooseDigitalyz";
 import FAQSection from "@/components/FAQSection";
+import Testimonials from "@/components/Testimonials";
 import CTASection from "@/components/CTASection";
 import FinalSection from "@/components/FinalSection";
-import ChallengesStatement from "@/components/ChallengesStatement";
-import WhoWeAre from "@/components/WhoWeAre";
-import BuildItLikeOurs from "@/components/BuildItLikeOurs";
 import Footer from "@/components/Footer";
+import StickyCTA from "@/components/StickyCTA";
 import { useEffect } from "react";
 
 export default function Home() {
@@ -62,23 +62,20 @@ export default function Home() {
       <div data-theme="light">
         <WhoWeAre />
       </div>
-      <div data-theme="light">
-        <OurProjects />
-      </div>
-      {/* <div data-theme="dark">
-        <Testimonials />
-      </div> */}
       <div data-theme="dark">
-        <WhyChooseDigitalyz />
-      </div>
-      <div data-theme="light">
         <ChallengesStatement />
       </div>
       <div data-theme="light">
         <BuildItLikeOurs />
       </div>
       <div data-theme="dark">
+        <OurProjects />
+      </div>
+      <div data-theme="light">
         <FAQSection />
+      </div>
+      <div data-theme="dark">
+        <Testimonials />
       </div>
       <div data-theme="light">
         <CTASection />
@@ -87,6 +84,7 @@ export default function Home() {
         <FinalSection />
       </div>
       <Footer />
+      <StickyCTA />
     </div>
   );
 }

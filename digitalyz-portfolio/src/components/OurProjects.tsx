@@ -24,7 +24,7 @@ export default function OurProjects() {
     },
     {
       title: "RealEase",
-      image: "/realease.png",
+      image: "/assets/RealEase-2.webp",
       href: "#",
     },
   ], []);

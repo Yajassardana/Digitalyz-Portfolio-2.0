@@ -43,7 +43,7 @@ export default function Testimonials() {
   ];
 
   return (
-    <section className="testimonials-section">
+    <section id="testimonials" className="testimonials-section">
       <div className="testimonials-sticky">
         {/* Top horizontal track */}
         <div className="testimonials-viewport" aria-hidden="true">
