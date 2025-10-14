@@ -19,8 +19,8 @@ export default function OurProjects() {
       href: "#",
     },
     {
-      title: "Vyaapti",
-      image: "/vyaapti.png",
+      title: "Suraag Capital",
+      image: "/assets/Suraag2.png",
       href: "#",
     },
     {

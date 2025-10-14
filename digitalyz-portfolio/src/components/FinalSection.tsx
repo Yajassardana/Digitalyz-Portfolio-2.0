@@ -6,7 +6,7 @@ export default function FinalSection() {
     <section className="w-full px-6 py-24 sm:py-32 md:py-40 lg:py-48 md:min-h-[50vh] lg:min-h-[70vh]">
       <div className="w-full max-w-7xl mx-auto flex flex-col md:flex-row items-start justify-between gap-12">
         {/* Left: Logo + headline */}
-        <div className="flex flex-col gap-8 md:gap-10">
+        <div className="flex flex-col gap-8 md:gap-10 -ml-1 sm:-ml-2 md:-ml-4 lg:-ml-8 -translate-y-1 sm:-translate-y-2 md:-translate-y-3 lg:-translate-y-4 transition-transform">
           <div className="w-[260px] md:w-[320px]">
             <Image
               src="/assets/Digitalyz Logo.svg"
