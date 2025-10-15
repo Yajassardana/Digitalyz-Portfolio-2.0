@@ -28,6 +28,28 @@ body {
   transition: background-color 400ms ease, color 400ms ease;
 }
 
+/* Custom cursor */
+html, body, * {
+  cursor: none !important; /* hide native cursor */
+}
+
+.custom-cursor {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 12px;
+  height: 12px;
+  margin-top: -6px; /* center on pointer */
+  margin-left: -6px;
+  pointer-events: none;
+  z-index: 9999;
+  border-radius: 9999px;
+  background: var(--foreground);
+  opacity: 0; /* shown on mouseenter */
+  transition: opacity 120ms ease;
+  will-change: transform, opacity;
+}
+
 html:focus-within {
   scroll-behavior: smooth;
 }

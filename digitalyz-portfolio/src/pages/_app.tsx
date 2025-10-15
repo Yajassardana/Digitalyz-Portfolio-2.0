@@ -11,6 +11,7 @@ const bricolage = Bricolage_Grotesque({
 });
 
 const StickyCTA = dynamic(() => import("@/components/StickyCTA"), { ssr: false });
+const CustomCursor = dynamic(() => import("@/components/CustomCursor"), { ssr: false });
 
 export default function App({ Component, pageProps }: AppProps) {
   return (
@@ -18,6 +19,7 @@ export default function App({ Component, pageProps }: AppProps) {
       <Component {...pageProps} />
       {/** Sticky CTA mounted globally */}
       <StickyCTA />
+      <CustomCursor />
     </div>
   );
 }
