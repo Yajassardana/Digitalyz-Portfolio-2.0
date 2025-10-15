@@ -10,9 +10,10 @@ import CTASection from "@/components/CTASection";
 import FinalSection from "@/components/FinalSection";
 import Footer from "@/components/Footer";
 import StickyCTA from "@/components/StickyCTA";
-import { useEffect } from "react";
+import { useEffect, useState } from "react";
 
 export default function Home() {
+  const [showNav, setShowNav] = useState(false);
   useEffect(() => {
     const root = document.getElementById("page-root");
     if (!root) return;
@@ -55,9 +56,9 @@ export default function Home() {
 
   return (
     <div id="page-root" className="min-h-screen">
-      <NavBar />
+      <NavBar introShown={showNav} />
       <div data-theme="dark" className="min-h-screen">
-        <HeroSection />
+        <HeroSection onIntroComplete={() => setShowNav(true)} />
       </div>
       <div data-theme="light">
         <WhoWeAre />

@@ -46,7 +46,7 @@ export default function FinalSection() {
             {/* Contact details */}
             <div className="min-w-[200px] text-left md:text-right">
               <h3 className="text-xs tracking-widest uppercase mb-2 opacity-80">Contact Deets</h3>
-              <a href="mailto:digitalyz@gmail.com" className="text-lg md:text-xl hover:underline">digitalyz@gmail.com</a>
+              <a href="mailto:hello@digitalyz.com" className="text-lg md:text-xl hover:underline">hello@digitalyz.in</a>
             </div>
           </div>
         </div>

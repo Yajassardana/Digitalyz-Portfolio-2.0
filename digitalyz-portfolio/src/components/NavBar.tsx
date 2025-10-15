@@ -1,7 +1,11 @@
 import { useEffect, useState } from "react";
 import Image from "next/image";
 
-export default function NavBar() {
+type NavBarProps = {
+  introShown?: boolean;
+};
+
+export default function NavBar({ introShown = true }: NavBarProps) {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const [isScrolled, setIsScrolled] = useState(false);
 
@@ -18,11 +22,21 @@ export default function NavBar() {
     <nav
       className={
         "w-full px-6 py-3 md:sticky md:top-0 md:z-50 text-[#ffffeb] transition-colors " +
-        // Mobile: keep solid dark bg; Desktop: transparent when scrolled so only pill is dark
-        (isScrolled ? "bg-[#1d1c1b] md:bg-transparent" : "bg-[#1d1c1b]")
+        (isScrolled ? "bg-[#1d1c1b] md:bg-transparent" : "bg-[#1d1c1b]") +
+        " " +
+        // Fade reveal without transforming the sticky element itself
+        (introShown
+          ? "opacity-100"
+          : "opacity-0 pointer-events-none") +
+        " transition-opacity duration-1000 ease-[cubic-bezier(0.22,1,0.36,1)]"
       }
     >
-      <div className="max-w-6xl mx-auto">
+      <div
+        className={
+          "max-w-6xl mx-auto transition-transform duration-1000 ease-[cubic-bezier(0.22,1,0.36,1)] " +
+          (introShown ? "translate-y-0" : "-translate-y-3")
+        }
+      >
         {/* Dynamic-Island floating pill container (desktop). Always rendered for smooth transitions */}
         <div className={"hidden md:block transition-all duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] " + (isScrolled ? "py-2" : "py-0") }>
           <div
