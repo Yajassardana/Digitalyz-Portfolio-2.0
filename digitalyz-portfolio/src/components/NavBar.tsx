@@ -21,8 +21,8 @@ export default function NavBar({ introShown = true }: NavBarProps) {
   return (
     <nav
       className={
-        "w-full px-6 py-3 md:sticky md:top-0 md:z-50 text-[#ffffeb] transition-colors " +
-        (isScrolled ? "bg-[#1d1c1b] md:bg-transparent" : "bg-[#1d1c1b]") +
+        "w-full px-6 py-3 md:sticky md:top-0 md:z-50 text-[#1d1c1b] transition-colors " +
+        (isScrolled ? "bg-[#ffffeb] md:bg-transparent" : "bg-transparent") +
         " " +
         // Fade reveal without transforming the sticky element itself
         (introShown
@@ -43,7 +43,7 @@ export default function NavBar({ introShown = true }: NavBarProps) {
             className={
               "transition-all duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] " +
               (isScrolled
-                ? "mx-auto max-w-3xl rounded-full backdrop-blur supports-[backdrop-filter]:bg-[#1d1c1b]/70 bg-[#1d1c1b] shadow-[0_4px_24px_rgba(0,0,0,0.25)] ring-1 ring-[#2a2927]"
+                ? "mx-auto max-w-3xl rounded-full backdrop-blur supports-[backdrop-filter]:bg-[#ffffeb]/70 bg-[#ffffeb] shadow-[0_4px_24px_rgba(0,0,0,0.1)] ring-1 ring-[#e5e5d7]"
                 : "mx-auto max-w-6xl rounded-none bg-transparent ring-0 shadow-none")
             }
           >
@@ -102,7 +102,7 @@ export default function NavBar({ introShown = true }: NavBarProps) {
               href="#contact"
               className={
                 "inline-flex items-center justify-center rounded-md px-4 py-2 text-sm font-semibold transition-all duration-500 " +
-                "bg-[#ffffeb] text-[#1d1c1b] hover:opacity-90 " +
+                "bg-[#1d1c1b] text-[#ffffeb] hover:opacity-90 " +
                 (isScrolled ? "md:px-3 md:py-1.5" : "")
               }
             >
@@ -114,7 +114,7 @@ export default function NavBar({ introShown = true }: NavBarProps) {
           <button
             type="button"
             aria-label="Toggle menu"
-            className="md:hidden inline-flex items-center justify-center rounded-md p-2 text-[#ffffeb] hover:bg-[#2a2927]"
+            className="md:hidden inline-flex items-center justify-center rounded-md p-2 text-[#1d1c1b] hover:bg-[#e5e5d7]"
             onClick={() => setIsMenuOpen((v) => !v)}
           >
             <svg
@@ -162,7 +162,7 @@ export default function NavBar({ introShown = true }: NavBarProps) {
           <button
             type="button"
             aria-label="Toggle menu"
-            className="md:hidden inline-flex items-center justify-center rounded-md p-2 text-[#ffffeb] hover:bg-[#2a2927]"
+            className="md:hidden inline-flex items-center justify-center rounded-md p-2 text-[#1d1c1b] hover:bg-[#e5e5d7]"
             onClick={() => setIsMenuOpen((v) => !v)}
           >
             <svg

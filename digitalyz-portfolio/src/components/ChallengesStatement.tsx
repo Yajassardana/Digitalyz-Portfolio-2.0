@@ -66,19 +66,19 @@ export default function ChallengesStatement() {
   }, []);
 
   return (
-    <section id="challenges-statement" ref={sectionRef} className="w-full px-6 py-24 sm:py-28 md:py-32">
+    <section id="challenges-statement" ref={sectionRef} className="w-full px-6 py-24 sm:py-28 md:py-32" style={{ backgroundColor: '#ffffeb' }}>
       <div className="max-w-7xl mx-auto grid grid-cols-12 gap-6 md:gap-10">
         {/* Left: Vertical progress bar */}
         <div className="col-span-1 hidden sm:block">
           <div className="relative h-full">
             <div className="sticky top-24 h-[70vh] w-1 rounded-full overflow-hidden"
-              style={{ backgroundColor: "color-mix(in srgb, var(--foreground) 20%, transparent)" }}
+              style={{ backgroundColor: "color-mix(in srgb, #1d1c1b 20%, transparent)" }}
             >
               <div
                 className="w-full h-0 rounded-full"
                 style={{
                   height: `${Math.round(progress * 100)}%`,
-                  backgroundColor: "var(--foreground)",
+                  backgroundColor: "#1d1c1b",
                   transition: "height 200ms linear",
                 }}
               />
@@ -88,19 +88,19 @@ export default function ChallengesStatement() {
 
         {/* Right: Heading and Cards */}
         <div className="col-span-12 sm:col-span-11">
-          <h2 className="text-left uppercase leading-[0.9] font-medium text-4xl sm:text-5xl md:text-6xl lg:text-7xl xl:text-8xl tracking-tight mb-10 md:mb-14">
+          <h2 className="text-left uppercase leading-[0.9] font-medium text-4xl sm:text-5xl md:text-6xl lg:text-7xl xl:text-8xl tracking-tight mb-10 md:mb-14" style={{ color: '#1d1c1b' }}>
           If You're <span style={{ color: '#0184f1' }}>Building</span>, You've Probably <span style={{ color: '#0184f1', whiteSpace: 'nowrap' }}>Hit These Walls</span>
           </h2>
 
           <ul
             className="divide-y"
-            style={{ borderColor: "color-mix(in srgb, var(--foreground) 18%, transparent)" }}
+            style={{ borderColor: "color-mix(in srgb, #1d1c1b 18%, transparent)" }}
           >
             {cards.map((card, index) => (
               <RevealOnView key={card.heading} index={index}>
                 <article className="py-8 md:py-12">
-                  <h3 className="text-2xl md:text-3xl font-semibold mb-3 md:mb-4">{card.heading}</h3>
-                  <p className="text-base md:text-lg opacity-90">{card.body}</p>
+                  <h3 className="text-2xl md:text-3xl font-semibold mb-3 md:mb-4" style={{ color: '#1d1c1b' }}>{card.heading}</h3>
+                  <p className="text-base md:text-lg opacity-90" style={{ color: '#1d1c1b' }}>{card.body}</p>
                 </article>
               </RevealOnView>
             ))}
