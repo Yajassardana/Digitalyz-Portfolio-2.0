@@ -76,7 +76,7 @@ export default function OurProjects() {
         <div className="sticky top-0 min-h-screen grid place-items-center px-6" style={{ backgroundColor: backgrounds[activeIndex] }}>
           <div className="max-w-6xl w-full mx-auto py-16 md:py-24">
             <header className="w-full flex justify-center">
-              <h2 className="mt-4 md:mt-6 mb-20 md:mb-28 text-center text-3xl sm:text-4xl md:text-5xl lg:text-6xl xl:text-7xl leading-tight font-medium">Our work</h2>
+              <h2 className="mt-4 md:mt-6 mb-20 md:mb-28 text-center text-3xl sm:text-4xl md:text-5xl lg:text-6xl xl:text-7xl leading-tight font-medium">OUR WORK</h2>
             </header>
 
             {/* Layered cards that transition in-place */}
