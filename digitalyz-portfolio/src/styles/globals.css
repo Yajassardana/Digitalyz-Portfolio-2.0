@@ -26,32 +26,64 @@ body {
   color: var(--foreground);
   font-family: Arial, Helvetica, sans-serif;
   transition: background-color 400ms ease, color 400ms ease;
+  overflow-y: scroll;
+  overscroll-behavior-y: none;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
 }
 
-/* Custom cursor */
-html, body, * {
-  cursor: none !important; /* hide native cursor */
-}
 
-.custom-cursor {
-  position: fixed;
-  top: 0;
-  left: 0;
-  width: 12px;
-  height: 12px;
-  margin-top: -6px; /* center on pointer */
-  margin-left: -6px;
-  pointer-events: none;
-  z-index: 9999;
-  border-radius: 9999px;
-  background: var(--foreground);
-  opacity: 0; /* shown on mouseenter */
-  transition: opacity 120ms ease;
-  will-change: transform, opacity;
+
+html {
+  scroll-behavior: smooth;
+  scroll-snap-type: y proximity;
+  scroll-padding-top: 80px;
+  -webkit-overflow-scrolling: touch;
 }
 
 html:focus-within {
   scroll-behavior: smooth;
+}
+
+/* Improve scroll performance */
+* {
+  scroll-behavior: smooth;
+}
+
+/* Optimize Our Work section performance */
+#our-work {
+  contain: layout style paint;
+  will-change: transform;
+}
+
+#our-work .sticky {
+  contain: layout style paint;
+  backface-visibility: hidden;
+  transform: translateZ(0);
+}
+
+/* Reduce scroll speed for smoother experience */
+html {
+  scroll-padding-top: 0;
+  scroll-padding-bottom: 0;
+}
+
+/* Custom scroll behavior for gentler movement */
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+    /* Add momentum scrolling for iOS */
+    -webkit-overflow-scrolling: touch;
+  }
+}
+
+/* Scroll snap utilities */
+.snap-start {
+  scroll-snap-align: start;
+}
+
+.snap-always {
+  scroll-snap-stop: always;
 }
 
 /* Sticky CTA attention pulse (subtle) */
@@ -169,61 +201,72 @@ body.theme-light {
   letter-spacing: -0.02em;
 }
 
-.testimonials-carousel {
-  position: relative;
-  height: 400px;
+.testimonials-scroll-container {
+  overflow-x: auto;
+  overflow-y: hidden;
+  scroll-behavior: smooth;
+  scroll-snap-type: x mandatory;
+  padding: 2rem 0;
+  margin: 0 2rem;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+.testimonials-scroll-container::-webkit-scrollbar {
+  display: none;
+}
+
+.testimonials-scroll-container.transitioning {
+  scroll-behavior: auto;
+}
+
+.testimonials-scroll-content {
   display: flex;
-  align-items: center;
-  justify-content: center;
-  perspective: 1200px;
-  perspective-origin: center center;
-  padding: 0 2rem;
-  width: 100%;
-  transform-style: preserve-3d;
+  gap: 2rem;
+  padding: 0 1rem;
+  min-width: max-content;
 }
 
 .testimonial-card {
-  position: absolute;
-  width: 320px;
-  height: 200px;
+  position: relative;
+  width: 400px;
+  height: 250px;
   background: white;
   border-radius: 16px;
   padding: 2rem;
-  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+  box-shadow: 0 8px 32px rgba(255, 255, 235, 0.3), 0 4px 16px rgba(0, 0, 0, 0.1);
   transition: all 1.2s cubic-bezier(0.23, 1, 0.32, 1);
   will-change: transform, opacity;
-  left: 50%;
-  top: 50%;
-  transform-origin: center center;
-  margin-left: -160px; /* Half of card width to center it */
-  margin-top: -100px; /* Half of card height to center it */
-  transform-style: preserve-3d;
+  flex-shrink: 0;
+  scroll-snap-align: center;
+  cursor: pointer;
 }
 
-
-.testimonial-card--center {
-  width: 380px;
-  height: 240px;
-  padding: 2.5rem;
-  margin-left: -190px; /* Half of center card width */
-  margin-top: -120px; /* Half of center card height */
+.testimonial-card--scroll {
+  position: relative;
+  width: 400px;
+  height: 250px;
+  background: white;
+  border-radius: 16px;
+  padding: 2rem;
+  box-shadow: 0 8px 32px rgba(255, 255, 235, 0.3), 0 4px 16px rgba(0, 0, 0, 0.1);
+  transition: all 0.3s ease;
+  flex-shrink: 0;
+  scroll-snap-align: center;
+  cursor: pointer;
 }
 
-.testimonial-card--side {
-  width: 300px;
-  height: 180px;
-  padding: 1.5rem;
-  margin-left: -150px; /* Half of side card width */
-  margin-top: -90px; /* Half of side card height */
+.testimonial-card--active {
+  transform: scale(1.05);
+  box-shadow: 0 12px 48px rgba(255, 255, 235, 0.4), 0 8px 24px rgba(0, 0, 0, 0.15);
 }
 
-.testimonial-card--edge {
-  width: 260px;
-  height: 160px;
-  padding: 1.25rem;
-  margin-left: -130px; /* Half of edge card width */
-  margin-top: -80px; /* Half of edge card height */
+.testimonial-card:hover {
+  box-shadow: 0 12px 48px rgba(255, 255, 235, 0.4), 0 8px 24px rgba(0, 0, 0, 0.15);
+  transform: translateY(-4px) scale(1.02);
 }
+
 
 .testimonial-content {
   height: 100%;
@@ -240,21 +283,6 @@ body.theme-light {
   font-weight: 400;
 }
 
-.testimonial-card--center .testimonial-quote {
-  font-size: 1.25rem;
-  line-height: 1.7;
-}
-
-.testimonial-card--side .testimonial-quote {
-  font-size: 1rem;
-  line-height: 1.5;
-}
-
-.testimonial-card--edge .testimonial-quote {
-  font-size: 0.875rem;
-  line-height: 1.4;
-}
-
 .testimonial-line {
   width: 60px;
   height: 2px;
@@ -263,38 +291,11 @@ body.theme-light {
   border-radius: 1px;
 }
 
-.testimonial-card--center .testimonial-line {
-  width: 80px;
-  height: 3px;
-}
-
-.testimonial-card--side .testimonial-line {
-  width: 50px;
-  height: 2px;
-}
-
-.testimonial-card--edge .testimonial-line {
-  width: 40px;
-  height: 1px;
-}
-
 .testimonial-author {
   font-size: 0.875rem;
   color: #666;
   font-weight: 500;
   margin-top: auto;
-}
-
-.testimonial-card--center .testimonial-author {
-  font-size: 1rem;
-}
-
-.testimonial-card--side .testimonial-author {
-  font-size: 0.8rem;
-}
-
-.testimonial-card--edge .testimonial-author {
-  font-size: 0.75rem;
 }
 
 .testimonials-dots {
@@ -324,6 +325,7 @@ body.theme-light {
   transform: scale(1.3);
 }
 
+
 /* Responsive Design */
 @media (max-width: 768px) {
   .testimonials-section {
@@ -338,95 +340,48 @@ body.theme-light {
     font-size: 2rem;
   }
   
-  .testimonials-carousel {
-    height: 300px;
-    padding: 0 1rem;
+  .testimonials-scroll-container {
+    margin: 0 1rem;
+    padding: 1rem 0;
   }
   
-  .testimonial-card {
-    width: 280px;
-    height: 160px;
-    padding: 1.5rem;
-    margin-left: -140px; /* Half of mobile card width */
-    margin-top: -80px; /* Half of mobile card height */
+  .testimonials-scroll-content {
+    gap: 1.5rem;
+    padding: 0 0.5rem;
   }
   
-  .testimonial-card--center {
-    width: 320px;
+  .testimonial-card,
+  .testimonial-card--scroll {
+    width: 300px;
     height: 200px;
-    padding: 2rem;
-    margin-left: -160px; /* Half of mobile center card width */
-    margin-top: -100px; /* Half of mobile center card height */
-  }
-  
-  .testimonial-card--side {
-    width: 260px;
-    height: 140px;
-    padding: 1.25rem;
-    margin-left: -130px; /* Half of mobile side card width */
-    margin-top: -70px; /* Half of mobile side card height */
-  }
-  
-  .testimonial-card--edge {
-    width: 220px;
-    height: 120px;
-    padding: 1rem;
-    margin-left: -110px; /* Half of mobile edge card width */
-    margin-top: -60px; /* Half of mobile edge card height */
+    padding: 1.5rem;
   }
   
   .testimonial-quote {
     font-size: 1rem;
   }
-  
-  .testimonial-card--center .testimonial-quote {
-    font-size: 1.125rem;
-  }
-  
-  .testimonial-card--side .testimonial-quote {
-    font-size: 0.875rem;
-  }
-  
-  .testimonial-card--edge .testimonial-quote {
-    font-size: 0.75rem;
-  }
 }
 
 @media (max-width: 480px) {
-  .testimonials-carousel {
-    height: 250px;
+  .testimonials-scroll-container {
+    margin: 0 0.5rem;
+    padding: 0.5rem 0;
   }
   
-  .testimonial-card {
-    width: 240px;
-    height: 140px;
-    padding: 1.25rem;
-    margin-left: -120px; /* Half of small mobile card width */
-    margin-top: -70px; /* Half of small mobile card height */
+  .testimonials-scroll-content {
+    gap: 1rem;
+    padding: 0 0.25rem;
   }
   
-  .testimonial-card--center {
-    width: 280px;
+  .testimonial-card,
+  .testimonial-card--scroll {
+    width: 250px;
     height: 180px;
-    padding: 1.75rem;
-    margin-left: -140px; /* Half of small mobile center card width */
-    margin-top: -90px; /* Half of small mobile center card height */
+    padding: 1.25rem;
   }
   
-  .testimonial-card--side {
-    width: 220px;
-    height: 120px;
-    padding: 1rem;
-    margin-left: -110px; /* Half of small mobile side card width */
-    margin-top: -60px; /* Half of small mobile side card height */
-  }
-  
-  .testimonial-card--edge {
-    width: 180px;
-    height: 100px;
-    padding: 0.875rem;
-    margin-left: -90px; /* Half of small mobile edge card width */
-    margin-top: -50px; /* Half of small mobile edge card height */
+  .testimonial-quote {
+    font-size: 0.875rem;
   }
 }
 

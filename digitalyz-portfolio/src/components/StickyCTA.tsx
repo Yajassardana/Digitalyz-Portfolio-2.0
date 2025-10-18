@@ -40,7 +40,30 @@ export default function StickyCTA() {
   const handleClick = useCallback(() => {
     const el = document.getElementById("contact");
     if (el) {
-      el.scrollIntoView({ behavior: "smooth", block: "start" });
+      // Custom smooth scroll with reduced speed
+      const startPosition = window.pageYOffset;
+      const targetPosition = el.offsetTop;
+      const distance = targetPosition - startPosition;
+      const duration = Math.min(Math.abs(distance) * 0.8, 2000); // Reduced speed factor
+      
+      let startTime: number | null = null;
+      
+      const animateScroll = (currentTime: number) => {
+        if (startTime === null) startTime = currentTime;
+        const timeElapsed = currentTime - startTime;
+        const progress = Math.min(timeElapsed / duration, 1);
+        
+        // Easing function for smoother animation
+        const easeInOutCubic = (t: number) => t < 0.5 ? 4 * t * t * t : (t - 1) * (2 * t - 2) * (2 * t - 2) + 1;
+        
+        window.scrollTo(0, startPosition + distance * easeInOutCubic(progress));
+        
+        if (progress < 1) {
+          requestAnimationFrame(animateScroll);
+        }
+      };
+      
+      requestAnimationFrame(animateScroll);
     } else {
       window.location.hash = "contact";
     }
@@ -51,7 +74,7 @@ export default function StickyCTA() {
       type="button"
       aria-label="Contact us"
       onClick={handleClick}
-      className={`fixed z-50 bottom-8 right-8 sm:bottom-10 sm:right-10 h-14 w-14 sm:h-16 sm:w-16 rounded-full bg-foreground text-background shadow-lg shadow-black/30 transition-all duration-300 ease-out flex items-center justify-center ${visible ? "opacity-100 translate-y-0 stickycta-attention pointer-events-auto" : "opacity-0 translate-y-3 pointer-events-none"}`}
+      className={`fixed z-50 bottom-8 right-8 sm:bottom-10 sm:right-10 h-14 w-14 sm:h-16 sm:w-16 rounded-full backdrop-blur supports-[backdrop-filter]:bg-[#ffffeb]/50 bg-[#ffffeb]/50 text-[#0184f1] shadow-[0_4px_24px_rgba(0,0,0,0.1)] ring-1 ring-[#e5e5d7]/60 transition-all duration-300 ease-out flex items-center justify-center hover:scale-110 hover:shadow-[0_8px_32px_rgba(0,0,0,0.15)] hover:bg-[#ffffeb]/70 cursor-pointer ${visible ? "opacity-100 translate-y-0 stickycta-attention pointer-events-auto" : "opacity-0 translate-y-3 pointer-events-none"}`}
     >
       {/* Phone icon */}
       <svg

@@ -1,48 +1,52 @@
 import Image from "next/image";
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useEffect, useMemo, useRef, useState, useCallback } from "react";
 
 // Single full-screen project hero matching the reference
 export default function OurProjects() {
   const ctaHref = "#";
-  // const titles = useMemo(() => ["ScheduleX", "Vyaapti", "RealEase", "Green Portfolio"], []);
-  const backgrounds = useMemo(() => ["#0184f1", "#99cdf9", "#004278", "#339cf3"], []);
+  const backgrounds = useMemo(() => ["#7bb3f0", "#339cf3", "#0184f1", "#005a9c"], []);
   const projects = useMemo(() => [
     {
       title: "ScheduleX",
       image: "/assets/ScheduleX.png",
-      href: "#",
-      description: "A comprehensive scheduling platform that streamlines appointment management and enhances productivity for businesses and individuals.",
+      href: "https://schedulex.ai",
+      description: "ScheduleX is an AI-powered scheduling platform built for private K–12 schools in the US - where legacy SIS systems fell short. Built entirely by us, it replaces months of manual work with conflict-free, optimized schedules in seconds.",
     },
     {
       title: "Green Portfolio",
       image: "/assets/GreenPortfolio.png",
-      href: "#",
-      description: "An innovative portfolio management system focused on sustainable investments and environmental impact tracking.",
+      href: "https://greenportfolio.co/",
+      description: "A robust investment tech platform built to simplify wealth creation for retail and HNI investors. Users can seamlessly invest in PMS, AIFs, and Smallcases, track performance, explore strategies, and access expert-curated insights—all from a single interface.",
     },
     {
       title: "Suraag Capital",
       image: "/assets/Suraag2.png",
-      href: "#",
-      description: "A financial services platform providing comprehensive investment solutions and wealth management services.",
+      href: "https://suraagcapital.com",
+      description: "We serve as the tech backbone for Suraag Capital, architecting scalable data pipelines and AI-powered research engines for public-market investing",
     },
     {
       title: "RealEase",
       image: "/assets/RealEase-2.webp",
-      href: "#",
-      description: "A modern real estate platform that simplifies property search, management, and transaction processes.",
+      href: "https://realease.in",
+      description: "We built a unified platform for RealEase to help real estate owners manage property data and legal documentation with ease. From smart uploads to centralized dashboards and secure sharing, the platform reduces legal friction and boosts operational clarity.",
     },
   ], []);
 
   const [activeIndex, setActiveIndex] = useState(0);
-  const stepsRef = useRef<HTMLDivElement | null>(null);
   const sectionRef = useRef<HTMLElement | null>(null);
+  const rafRef = useRef<number | null>(null);
+  const lastScrollYRef = useRef<number>(0);
 
-  // Derive active index from scroll position relative to the section (with hysteresis and rAF)
-  useEffect(() => {
-    let ticking = false;
-    const compute = () => {
+  // Optimized scroll handler with RAF throttling
+  const handleScroll = useCallback(() => {
+    if (rafRef.current) {
+      cancelAnimationFrame(rafRef.current);
+    }
+    
+    rafRef.current = requestAnimationFrame(() => {
       const section = sectionRef.current;
       if (!section) return;
+      
       const stepCount = projects.length;
       const rect = section.getBoundingClientRect();
       const viewportH = window.innerHeight || 1;
@@ -50,28 +54,31 @@ export default function OurProjects() {
       const centerY = window.scrollY + viewportH * 0.5;
       const raw = (centerY - sectionTop) / viewportH;
       const clamped = Math.max(0, Math.min(stepCount - 1, raw));
+      
       setActiveIndex((prev) => {
-        // hysteresis: require 0.6 of a step before switching
-        if (clamped > prev + 0.6 && prev < stepCount - 1) return prev + 1;
-        if (clamped < prev - 0.6 && prev > 0) return prev - 1;
+        // hysteresis: require 0.5 of a step before switching for smoother transitions
+        if (clamped > prev + 0.5 && prev < stepCount - 1) return prev + 1;
+        if (clamped < prev - 0.5 && prev > 0) return prev - 1;
         return prev;
       });
-      ticking = false;
-    };
-    const onScroll = () => {
-      if (!ticking) {
-        ticking = true;
-        requestAnimationFrame(compute);
+    });
+  }, [projects.length]);
+
+  useEffect(() => {
+    window.addEventListener("scroll", handleScroll, { passive: true });
+    window.addEventListener("resize", handleScroll, { passive: true });
+    
+    // Initial calculation
+    handleScroll();
+    
+    return () => {
+      window.removeEventListener("scroll", handleScroll);
+      window.removeEventListener("resize", handleScroll);
+      if (rafRef.current) {
+        cancelAnimationFrame(rafRef.current);
       }
     };
-    window.addEventListener("scroll", onScroll, { passive: true });
-    window.addEventListener("resize", onScroll);
-    compute();
-    return () => {
-      window.removeEventListener("scroll", onScroll);
-      window.removeEventListener("resize", onScroll);
-    };
-  }, [projects.length]);
+  }, [handleScroll]);
 
   return (
     <section id="our-work" ref={sectionRef} className="w-full text-white">
@@ -92,14 +99,19 @@ export default function OurProjects() {
                 const opacity = isActive ? "opacity-100" : "opacity-0";
 
                 return (
-                  <div key={project.title} className={`absolute inset-0 transition-all duration-500 ease-out will-change-transform ${translate} ${scale} ${opacity}`} aria-hidden={!isActive}>
-                    {/* Project name behind the content, top-left */}
-                    <h2 className="pointer-events-none select-none absolute -top-12 left-1 text-[14vw] md:text-[140px] font-semibold leading-none text-black/20 z-0">
-                      {project.title}
-                    </h2>
-                    
+                  <div key={project.title} className={`absolute inset-0 transition-all duration-500 ease-out will-change-transform ${translate} ${scale} ${opacity} ${isActive ? 'pointer-events-auto' : 'pointer-events-none'}`}>
                     {/* Main content container */}
-                    <div className="flex items-center justify-center min-h-full px-6">
+                    <div className="flex flex-col lg:items-center justify-center min-h-full px-6">
+                      {/* Project title - positioned differently for mobile vs desktop */}
+                      <h2 
+                        className="pointer-events-none select-none mb-8 lg:mb-0 lg:absolute lg:-top-12 lg:left-1 text-[12vw] md:text-[140px] font-semibold leading-none"
+                        style={{ 
+                          color: idx <= 1 ? 'rgba(0,0,0,0.2)' : 'rgba(255,255,255,0.2)'
+                        }}
+                      >
+                        {project.title}
+                      </h2>
+                      
                       <div className="grid grid-cols-1 lg:grid-cols-[1.4fr_1fr] gap-8 lg:gap-16 w-full max-w-7xl items-center">
                         {/* Left side - Image */}
                         <div className="relative z-10 w-full rounded-2xl overflow-hidden shadow-2xl">
@@ -113,14 +125,17 @@ export default function OurProjects() {
 
                         {/* Right side - Content */}
                         <div className="flex flex-col justify-center space-y-6 lg:space-y-8">
-                          <h3 className="text-3xl md:text-4xl lg:text-5xl font-semibold text-white leading-tight">
-                            {project.title}
-                          </h3>
                           <p className="text-lg md:text-xl text-white/90 leading-relaxed">
                             {project.description}
                           </p>
                           <div className="pt-2">
-                            <a href={project.href} className="inline-flex items-center justify-center rounded-md px-6 py-3 text-sm font-semibold bg-black text-white/95 ring-1 ring-black/20 hover:opacity-90 transition-opacity">
+                            <a 
+                              href={project.href} 
+                              target="_blank" 
+                              rel="noopener noreferrer"
+                              className="inline-flex items-center justify-center rounded-md px-6 py-3 text-sm font-semibold hover:opacity-90 transition-opacity cursor-pointer" 
+                              style={{ backgroundColor: '#ffffeb', color: backgrounds[activeIndex] }}
+                            >
                               View project
                             </a>
                           </div>
@@ -135,7 +150,7 @@ export default function OurProjects() {
         </div>
 
         {/* Scroll steps placed after sticky so distance is consumed while pinned */}
-        <div ref={stepsRef} aria-hidden className="pointer-events-none">
+        <div aria-hidden className="pointer-events-none">
           {projects.map((_, idx) => (
             <div key={idx} data-step={idx} className="h-[100vh]" />
           ))}

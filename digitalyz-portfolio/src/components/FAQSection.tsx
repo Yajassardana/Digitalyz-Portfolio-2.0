@@ -136,7 +136,7 @@ export default function FAQSection() {
   };
 
   return (
-    <section className="w-full px-6 py-24 sm:py-28 md:py-32" style={{ backgroundColor: '#ffffeb' }}>
+    <section id="faq" className="w-full px-6 py-24 sm:py-28 md:py-32" style={{ backgroundColor: '#ffffeb' }}>
       <div className="max-w-7xl mx-auto">
         {/* Heading */}
         <h2 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl xl:text-7xl leading-tight font-medium tracking-tight uppercase select-none mb-8" style={{ color: '#1d1c1b' }}>

@@ -10,9 +10,8 @@ export default function WhoWeAre() {
               WHO WE ARE
             </h2>
             <h3 className="leading-tight font-medium text-base sm:text-lg md:text-xl lg:text-xl xl:text-xl break-words hyphens-auto whitespace-normal" style={{ color: '#1d1c1b' }}>
-              <span className="block">We join founders as their embedded tech team, solving complex engineering problems </span>
-              <span className="block"> and shaping products built to last.</span>
-              {/* <span className="block">as much as speed.</span> */}
+              <span className="block">We are engineers who become part of your journey, embedded alongside founders,  </span>
+              <span className="block">solving hard problems, and shaping products built to last.</span>
             </h3>
           </div>
 

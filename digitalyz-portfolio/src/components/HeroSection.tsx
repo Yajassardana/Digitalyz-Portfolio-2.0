@@ -9,7 +9,6 @@ export default function HeroSection({ onIntroComplete }: HeroSectionProps) {
   const fullLineTwo = useMemo(() => "Engineering Depth.", []);
   const [lineOneVisible, setLineOneVisible] = useState(false);
   const [lineTwoVisible, setLineTwoVisible] = useState(false);
-  const [subMounted, setSubMounted] = useState(false);
   const [subVisible, setSubVisible] = useState(false);
   const hasNotifiedRef = useRef(false);
 
@@ -21,13 +20,11 @@ export default function HeroSection({ onIntroComplete }: HeroSectionProps) {
     if (prefersReduced) {
       setLineOneVisible(true);
       setLineTwoVisible(true);
-      // Mount subheading after heading is shown
-      const tMount = window.setTimeout(() => {
-        setSubMounted(true);
-        // Next frame: trigger animation to visible state (minimal in reduced)
-        requestAnimationFrame(() => setSubVisible(true));
+      // Show subheading after heading is shown
+      const tSub = window.setTimeout(() => {
+        setSubVisible(true);
       }, 0);
-      // Fire callback shortly after mount to preserve order
+      // Fire callback shortly after to preserve order
       const tReducedDone = window.setTimeout(() => {
         if (!hasNotifiedRef.current) {
           hasNotifiedRef.current = true;
@@ -35,19 +32,17 @@ export default function HeroSection({ onIntroComplete }: HeroSectionProps) {
         }
       }, 300);
       return () => {
-        window.clearTimeout(tMount);
+        window.clearTimeout(tSub);
         window.clearTimeout(tReducedDone);
       };
     }
 
     // Staggered reveal: line 1 -> line 2 -> subheading
-    const t1 = window.setTimeout(() => setLineOneVisible(true), 50);
-    const t2 = window.setTimeout(() => setLineTwoVisible(true), 350); // +600ms anim => ~950ms complete
+    const t1 = window.setTimeout(() => setLineOneVisible(true), 100);
+    const t2 = window.setTimeout(() => setLineTwoVisible(true), 600); // +800ms anim => ~1400ms complete
     const t3 = window.setTimeout(() => {
-      setSubMounted(true);
-      // ensure mount first, then animate to visible in next frame
-      requestAnimationFrame(() => setSubVisible(true));
-    }, 1000); // start sub after heading finished
+      setSubVisible(true);
+    }, 1500); // start sub after heading finished
 
     // After subheading shown, fire callback similar to previous timing
     const tDone = window.setTimeout(() => {
@@ -55,7 +50,7 @@ export default function HeroSection({ onIntroComplete }: HeroSectionProps) {
         hasNotifiedRef.current = true;
         onIntroComplete?.();
       }
-    }, 1750); // subheading anim (700ms) completes after starting at 1000ms
+    }, 2400); // subheading anim (800ms) completes after starting at 1500ms
 
     return () => {
       window.clearTimeout(t1);
@@ -68,10 +63,12 @@ export default function HeroSection({ onIntroComplete }: HeroSectionProps) {
   return (
     <section 
       id="hero-section"
-      className="w-full min-h-screen flex items-center justify-center px-6 py-16 md:py-0 relative overflow-hidden hero-gradient-bg"
+      className="w-full min-h-screen flex items-center justify-center px-6 py-16 md:py-0 relative overflow-hidden hero-gradient-bg snap-start snap-always"
       style={{ 
         background: 'linear-gradient(135deg, #004278 0%, #0184f1 30%, #339cf3 70%, #99cdf9 100%)',
-        position: 'relative'
+        position: 'relative',
+        scrollSnapAlign: 'start',
+        scrollSnapStop: 'always'
       }}
     >
       {/* Background noise texture overlay */}
@@ -87,32 +84,31 @@ export default function HeroSection({ onIntroComplete }: HeroSectionProps) {
       <div className="relative z-10 max-w-6xl mx-auto text-left">
         <h1 className="text-4xl sm:text-5xl md:text-6xl lg:text-7xl xl:text-[96px] leading-none font-medium mb-4 md:mb-6" style={{ color: '#ffffeb' }}>
           <span
-            className={`block will-change-transform transition-transform transition-opacity duration-600 ease-out ${
-              lineOneVisible ? "translate-y-0 opacity-100" : "translate-y-8 opacity-0"
+            className={`block will-change-transform transition-all duration-800 ease-[cubic-bezier(0.25,0.46,0.45,0.94)] ${
+              lineOneVisible ? "translate-y-0 opacity-100" : "translate-y-12 opacity-0"
             }`}
             style={{ transitionDelay: lineOneVisible ? "0ms" : "0ms" }}
           >
             {fullLineOne}
           </span>
           <span
-            className={`block will-change-transform transition-transform transition-opacity duration-600 ease-out ${
-              lineTwoVisible ? "translate-y-0 opacity-100" : "translate-y-8 opacity-0"
+            className={`block will-change-transform transition-all duration-800 ease-[cubic-bezier(0.25,0.46,0.45,0.94)] ${
+              lineTwoVisible ? "translate-y-0 opacity-100" : "translate-y-12 opacity-0"
             }`}
-            style={{ transitionDelay: lineTwoVisible ? "150ms" : "0ms" }}
+            style={{ transitionDelay: lineTwoVisible ? "200ms" : "0ms" }}
           >
             {fullLineTwo}
           </span>
         </h1>
-        {subMounted && (
+        <div className="text-lg md:text-xl opacity-80 max-w-2xl" style={{ color: '#ffffeb', minHeight: '1.5em' }}>
           <p
-            className={`text-lg md:text-xl opacity-80 max-w-2xl transition-all duration-700 ease-out ${
-              subVisible ? "translate-y-0 opacity-100" : "translate-y-3 opacity-0"
+            className={`transition-all duration-800 ease-[cubic-bezier(0.25,0.46,0.45,0.94)] ${
+              subVisible ? "translate-y-0 opacity-100" : "translate-y-6 opacity-0"
             }`}
-            style={{ color: '#ffffeb' }}
           >
             A developer studio built for ambitious founders
           </p>
-        )}
+        </div>
       </div>
     </section>
   );

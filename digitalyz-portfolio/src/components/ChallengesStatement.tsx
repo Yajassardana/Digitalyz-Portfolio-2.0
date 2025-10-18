@@ -15,6 +15,7 @@ function clamp01(value: number): number {
 export default function ChallengesStatement() {
   const sectionRef = useRef<HTMLElement | null>(null);
   const [progress, setProgress] = useState<number>(0);
+  const [expandedCardIndex, setExpandedCardIndex] = useState<number>(-1);
 
   const cards: CardItem[] = useMemo(
     () => [
@@ -54,6 +55,25 @@ export default function ChallengesStatement() {
       const totalScrollable = rect.height + viewportHeight; // enter top to leave bottom
       const raw = (viewportHeight - rect.top) / totalScrollable;
       setProgress(clamp01(raw));
+
+      // Determine which card should be expanded
+      const cardElements = node.querySelectorAll('[data-card-index]');
+      let closestCardIndex = -1;
+      let closestDistance = Infinity;
+
+      cardElements.forEach((cardElement, index) => {
+        const cardRect = cardElement.getBoundingClientRect();
+        const cardCenter = cardRect.top + cardRect.height / 2;
+        const viewportCenter = viewportHeight / 2;
+        const distance = Math.abs(cardCenter - viewportCenter);
+
+        if (distance < closestDistance && cardRect.top < viewportHeight && cardRect.bottom > 0) {
+          closestDistance = distance;
+          closestCardIndex = index;
+        }
+      });
+
+      setExpandedCardIndex(closestCardIndex);
     };
 
     update();
@@ -92,16 +112,29 @@ export default function ChallengesStatement() {
           If You're <span style={{ color: '#0184f1' }}>Building</span>, You've Probably <span style={{ color: '#0184f1', whiteSpace: 'nowrap' }}>Hit These Walls</span>
           </h2>
 
+          {/* Mobile: Stacked layout */}
+          <div className="block sm:hidden">
+            {cards.map((card, index) => (
+              <MobileCard 
+                key={card.heading} 
+                card={card} 
+                index={index} 
+                isExpanded={expandedCardIndex === index}
+              />
+            ))}
+          </div>
+
+          {/* Desktop: Original layout */}
           <ul
-            className="divide-y"
+            className="hidden sm:block divide-y"
             style={{ borderColor: "color-mix(in srgb, #1d1c1b 18%, transparent)" }}
           >
             {cards.map((card, index) => (
               <RevealOnView key={card.heading} index={index}>
-                <article className="py-8 md:py-12">
+                <li className="py-8 md:py-12">
                   <h3 className="text-2xl md:text-3xl font-semibold mb-3 md:mb-4" style={{ color: '#1d1c1b' }}>{card.heading}</h3>
                   <p className="text-base md:text-lg opacity-90" style={{ color: '#1d1c1b' }}>{card.body}</p>
-                </article>
+                </li>
               </RevealOnView>
             ))}
           </ul>
@@ -111,8 +144,113 @@ export default function ChallengesStatement() {
   );
 }
 
+function MobileCard({ card, index, isExpanded }: { card: CardItem; index: number; isExpanded: boolean }) {
+  const ref = useRef<HTMLDivElement | null>(null);
+  const [isVisible, setIsVisible] = useState<boolean>(false);
+
+  useEffect(() => {
+    const node = ref.current;
+    if (!node) return;
+
+    const updateVisibility = () => {
+      const rect = node.getBoundingClientRect();
+      const viewportHeight = window.innerHeight;
+      
+      // Card is visible when it's in the viewport
+      const visible = rect.top < viewportHeight && rect.bottom > 0;
+      setIsVisible(visible);
+    };
+
+    updateVisibility();
+    window.addEventListener("scroll", updateVisibility, { passive: true });
+    window.addEventListener("resize", updateVisibility);
+    
+    return () => {
+      window.removeEventListener("scroll", updateVisibility);
+      window.removeEventListener("resize", updateVisibility);
+    };
+  }, []);
+
+  const backgrounds = ["#1d1c1b", "#ffffeb", "#1d1c1b", "#ffffeb"];
+  const backgroundColor = backgrounds[index % 4];
+  const textColor = index % 2 === 0 ? '#ffffeb' : '#1d1c1b';
+  const numberColor = index % 2 === 0 ? '#ffffeb' : '#9ca3af';
+
+  return (
+    <div
+      ref={ref}
+      data-card-index={index}
+      className="relative transition-all duration-500 ease-out"
+      style={{
+        backgroundColor,
+        minHeight: isExpanded ? 'auto' : '120px',
+        padding: isExpanded ? '64px 24px' : '48px 24px',
+        opacity: isVisible ? 1 : 0.6,
+        transform: isVisible ? 'scale(1)' : 'scale(0.95)',
+      }}
+    >
+      {/* Number */}
+      <div 
+        className="absolute top-8 left-6 text-2xl font-light transition-opacity duration-300"
+        style={{ 
+          color: numberColor,
+          opacity: isExpanded ? 1 : 0.7
+        }}
+      >
+        {String(index + 1).padStart(2, '0')}
+      </div>
+      
+      {/* Content */}
+      <div className="transition-all duration-500 ease-out">
+        <h3 
+          className="text-3xl font-bold leading-tight transition-all duration-500"
+          style={{ 
+            color: textColor,
+            marginBottom: isExpanded ? '16px' : '0px',
+            transform: isExpanded ? 'translateY(0)' : 'translateY(8px)',
+            width: '100%',
+          }}
+        >
+          {(() => {
+            const words = card.heading.split(' ');
+            if (words.length <= 3) {
+              // For 3 words or less, keep on one line
+              return <div>{card.heading}</div>;
+            } else {
+              // For 4+ words, split into two lines
+              const midPoint = Math.ceil(words.length / 2);
+              const firstLine = words.slice(0, midPoint).join(' ');
+              const secondLine = words.slice(midPoint).join(' ');
+              return [
+                <div key="line1">{firstLine}</div>,
+                <div key="line2">{secondLine}</div>
+              ];
+            }
+          })()}
+        </h3>
+        
+        <div 
+          className="transition-all duration-500 ease-out overflow-hidden"
+          style={{
+            maxHeight: isExpanded ? '200px' : '0px',
+            opacity: isExpanded ? 1 : 0,
+            transform: isExpanded ? 'translateY(0)' : 'translateY(-10px)',
+          }}
+        >
+          <p 
+            className="text-lg opacity-90"
+            style={{ color: textColor, width: '100%' }}
+          >
+            {card.body}
+          </p>
+        </div>
+      </div>
+    </div>
+  );
+}
+
 function RevealOnView({ children, index }: { children: React.ReactNode; index: number }) {
-  const ref = useRef<HTMLLIElement | null>(null);
+  const ref = useRef<HTMLDivElement | null>(null);
   const [visible, setVisible] = useState<boolean>(false);
 
   useEffect(() => {
@@ -135,7 +273,7 @@ function RevealOnView({ children, index }: { children: React.ReactNode; index: n
   }, []);
 
   return (
-    <li
+    <div
       ref={ref}
       className={`will-change-transform transition-all duration-700 ease-out ${
         visible ? "opacity-100 blur-0 translate-y-0" : "opacity-40 blur-[2px] translate-y-6"
@@ -143,7 +281,7 @@ function RevealOnView({ children, index }: { children: React.ReactNode; index: n
       style={{ transitionDelay: visible ? `${index * 60}ms` : "0ms" }}
     >
       {children}
-    </li>
+    </div>
   );
 }
 
