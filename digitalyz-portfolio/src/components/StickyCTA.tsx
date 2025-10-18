@@ -51,7 +51,7 @@ export default function StickyCTA() {
       type="button"
       aria-label="Contact us"
       onClick={handleClick}
-      className={`fixed z-50 bottom-8 right-8 sm:bottom-10 sm:right-10 h-14 w-14 sm:h-16 sm:w-16 rounded-full bg-foreground text-background shadow-lg shadow-black/30 transition-all duration-300 ease-out flex items-center justify-center ${visible ? "opacity-100 translate-y-0 stickycta-attention pointer-events-auto" : "opacity-0 translate-y-3 pointer-events-none"}`}
+      className={`fixed z-50 bottom-8 right-8 sm:bottom-10 sm:right-10 h-14 w-14 sm:h-16 sm:w-16 rounded-full backdrop-blur supports-[backdrop-filter]:bg-[#ffffeb]/50 bg-[#ffffeb]/50 text-[#0184f1] shadow-[0_4px_24px_rgba(0,0,0,0.1)] ring-1 ring-[#e5e5d7]/60 transition-all duration-300 ease-out flex items-center justify-center ${visible ? "opacity-100 translate-y-0 stickycta-attention pointer-events-auto" : "opacity-0 translate-y-3 pointer-events-none"}`}
     >
       {/* Phone icon */}
       <svg
