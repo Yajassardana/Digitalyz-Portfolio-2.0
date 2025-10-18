@@ -25,6 +25,14 @@ export default function NavBar({ introShown = true }: NavBarProps) {
     }
   };
 
+  const handleLogoClick = (e: React.MouseEvent<HTMLAnchorElement>) => {
+    e.preventDefault();
+    window.scrollTo({
+      top: 0,
+      behavior: 'smooth'
+    });
+  };
+
   return (
     <nav
       className={
@@ -47,7 +55,7 @@ export default function NavBar({ introShown = true }: NavBarProps) {
           <div className="mx-auto max-w-3xl rounded-full backdrop-blur supports-[backdrop-filter]:bg-[#ffffeb]/50 bg-[#ffffeb]/50 shadow-[0_4px_24px_rgba(0,0,0,0.1)] ring-1 ring-[#e5e5d7]/60">
             <div className="grid grid-cols-[auto_1fr_auto] items-center gap-4 px-4 py-2">
           {/* Left: Logo */}
-          <a href="/" className="flex items-center gap-2">
+          <a href="/" onClick={handleLogoClick} className="flex items-center gap-2">
             <Image
               src="/assets/Digitalyz Logo.svg"
               alt="Digitalyz"
@@ -96,7 +104,7 @@ export default function NavBar({ introShown = true }: NavBarProps) {
           <div className="mx-auto max-w-3xl rounded-full backdrop-blur supports-[backdrop-filter]:bg-[#ffffeb]/50 bg-[#ffffeb]/50 shadow-[0_4px_24px_rgba(0,0,0,0.1)] ring-1 ring-[#e5e5d7]/60">
             <div className="flex items-center justify-between px-4 py-2">
               {/* Left: Logo */}
-              <a href="/" className="flex items-center gap-2">
+              <a href="/" onClick={handleLogoClick} className="flex items-center gap-2">
                 <Image
                   src="/assets/Digitalyz Logo.svg"
                   alt="Digitalyz"

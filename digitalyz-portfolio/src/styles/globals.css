@@ -86,8 +86,8 @@ html {
   scroll-snap-stop: always;
 }
 
-/* Sticky CTA attention pulse (subtle) */
-@keyframes stickycta-pulse {
+/* Sticky CTA - animation removed to prevent oscillation */
+/* @keyframes stickycta-pulse {
   0% {
     transform: translateY(0) scale(1);
     box-shadow: 0 8px 24px rgba(0,0,0,0.3);
@@ -110,7 +110,7 @@ html {
   .stickycta-attention {
     animation: none;
   }
-}
+} */
 
 /* Light theme toggled on body */
 body.theme-light {
@@ -321,7 +321,7 @@ body.theme-light {
 }
 
 .testimonial-dot--active {
-  background: var(--foreground);
+  background: var(--background);
   transform: scale(1.3);
 }
 
