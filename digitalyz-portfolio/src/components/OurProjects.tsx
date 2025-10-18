@@ -11,21 +11,25 @@ export default function OurProjects() {
       title: "ScheduleX",
       image: "/assets/ScheduleX.png",
       href: "#",
+      description: "A comprehensive scheduling platform that streamlines appointment management and enhances productivity for businesses and individuals.",
     },
     {
       title: "Green Portfolio",
       image: "/assets/GreenPortfolio.png",
       href: "#",
+      description: "An innovative portfolio management system focused on sustainable investments and environmental impact tracking.",
     },
     {
       title: "Suraag Capital",
       image: "/assets/Suraag2.png",
       href: "#",
+      description: "A financial services platform providing comprehensive investment solutions and wealth management services.",
     },
     {
       title: "RealEase",
       image: "/assets/RealEase-2.webp",
       href: "#",
+      description: "A modern real estate platform that simplifies property search, management, and transaction processes.",
     },
   ], []);
 
@@ -88,22 +92,40 @@ export default function OurProjects() {
                 const opacity = isActive ? "opacity-100" : "opacity-0";
 
                 return (
-                  <div key={project.title} className={`absolute inset-0 grid place-items-center transition-all duration-500 ease-out will-change-transform ${translate} ${scale} ${opacity}`} aria-hidden={!isActive}>
-                    {/* Project name behind the image, top-left */}
+                  <div key={project.title} className={`absolute inset-0 transition-all duration-500 ease-out will-change-transform ${translate} ${scale} ${opacity}`} aria-hidden={!isActive}>
+                    {/* Project name behind the content, top-left */}
                     <h2 className="pointer-events-none select-none absolute -top-12 left-1 text-[14vw] md:text-[140px] font-semibold leading-none text-black/20 z-0">
                       {project.title}
                     </h2>
-                    <div className="relative z-10 w-full max-w-2xl md:max-w-3xl rounded-2xl overflow-hidden shadow-2xl mt-16 md:mt-24">
-                      <div className="absolute inset-0 pointer-events-none" style={{ boxShadow: "0 40px 120px rgba(0,0,0,0.35)" }} />
-                      <div className="relative bg-black/90">
-                        <div className="relative w-full aspect-[16/9]">
-                          <Image src={project.image} alt={project.title} fill sizes="(min-width: 1024px) 35vw, (min-width: 640px) 60vw, 85vw" className="object-cover" />
+                    
+                    {/* Main content container */}
+                    <div className="flex items-center justify-center min-h-full px-6">
+                      <div className="grid grid-cols-1 lg:grid-cols-[1.4fr_1fr] gap-8 lg:gap-16 w-full max-w-7xl items-center">
+                        {/* Left side - Image */}
+                        <div className="relative z-10 w-full rounded-2xl overflow-hidden shadow-2xl">
+                          <div className="absolute inset-0 pointer-events-none" style={{ boxShadow: "0 40px 120px rgba(0,0,0,0.35)" }} />
+                          <div className="relative bg-black/90">
+                            <div className="relative w-full aspect-[16/9]">
+                              <Image src={project.image} alt={project.title} fill sizes="(min-width: 1024px) 50vw, (min-width: 640px) 60vw, 85vw" className="object-cover" />
+                            </div>
+                          </div>
+                        </div>
+
+                        {/* Right side - Content */}
+                        <div className="flex flex-col justify-center space-y-6 lg:space-y-8">
+                          <h3 className="text-3xl md:text-4xl lg:text-5xl font-semibold text-white leading-tight">
+                            {project.title}
+                          </h3>
+                          <p className="text-lg md:text-xl text-white/90 leading-relaxed">
+                            {project.description}
+                          </p>
+                          <div className="pt-2">
+                            <a href={project.href} className="inline-flex items-center justify-center rounded-md px-6 py-3 text-sm font-semibold bg-black text-white/95 ring-1 ring-black/20 hover:opacity-90 transition-opacity">
+                              View project
+                            </a>
+                          </div>
                         </div>
                       </div>
-                    </div>
-
-                    <div className="mt-8 md:mt-12 flex items-center justify-center gap-4">
-                      <a href={ctaHref} className="inline-flex items-center justify-center rounded-md px-5 py-2.5 text-sm font-semibold bg-black text-white/95 ring-1 ring-black/20 hover:opacity-90">View project</a>
                     </div>
                   </div>
                 );
