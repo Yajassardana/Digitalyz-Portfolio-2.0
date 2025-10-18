@@ -5,7 +5,7 @@ import { useEffect, useMemo, useRef, useState } from "react";
 export default function OurProjects() {
   const ctaHref = "#";
   // const titles = useMemo(() => ["ScheduleX", "Vyaapti", "RealEase", "Green Portfolio"], []);
-  const backgrounds = useMemo(() => ["#0184f1", "#99cdf9", "#004278", "#339cf3"], []);
+  const backgrounds = useMemo(() => ["#99cdf9", "#339cf3", "#0184f1", "#004278"], []);
   const projects = useMemo(() => [
     {
       title: "ScheduleX",
@@ -93,13 +93,18 @@ export default function OurProjects() {
 
                 return (
                   <div key={project.title} className={`absolute inset-0 transition-all duration-500 ease-out will-change-transform ${translate} ${scale} ${opacity}`} aria-hidden={!isActive}>
-                    {/* Project name behind the content, top-left */}
-                    <h2 className="pointer-events-none select-none absolute -top-12 left-1 text-[14vw] md:text-[140px] font-semibold leading-none text-black/20 z-0">
-                      {project.title}
-                    </h2>
-                    
                     {/* Main content container */}
-                    <div className="flex items-center justify-center min-h-full px-6">
+                    <div className="flex flex-col lg:items-center justify-center min-h-full px-6">
+                      {/* Project title - positioned differently for mobile vs desktop */}
+                      <h2 
+                        className="pointer-events-none select-none mb-8 lg:mb-0 lg:absolute lg:-top-12 lg:left-1 text-[12vw] md:text-[140px] font-semibold leading-none"
+                        style={{ 
+                          color: idx <= 1 ? 'rgba(0,0,0,0.2)' : 'rgba(255,255,255,0.2)'
+                        }}
+                      >
+                        {project.title}
+                      </h2>
+                      
                       <div className="grid grid-cols-1 lg:grid-cols-[1.4fr_1fr] gap-8 lg:gap-16 w-full max-w-7xl items-center">
                         {/* Left side - Image */}
                         <div className="relative z-10 w-full rounded-2xl overflow-hidden shadow-2xl">
@@ -113,9 +118,6 @@ export default function OurProjects() {
 
                         {/* Right side - Content */}
                         <div className="flex flex-col justify-center space-y-6 lg:space-y-8">
-                          <h3 className="text-3xl md:text-4xl lg:text-5xl font-semibold text-white leading-tight">
-                            {project.title}
-                          </h3>
                           <p className="text-lg md:text-xl text-white/90 leading-relaxed">
                             {project.description}
                           </p>
