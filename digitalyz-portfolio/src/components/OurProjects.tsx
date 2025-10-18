@@ -10,25 +10,25 @@ export default function OurProjects() {
     {
       title: "ScheduleX",
       image: "/assets/ScheduleX.png",
-      href: "#",
+      href: "https://schedulex.ai",
       description: "ScheduleX is an AI-powered scheduling platform built for private K–12 schools in the US - where legacy SIS systems fell short. Built entirely by us, it replaces months of manual work with conflict-free, optimized schedules in seconds.",
     },
     {
       title: "Green Portfolio",
       image: "/assets/GreenPortfolio.png",
-      href: "#",
+      href: "https://greenportfolio.in",
       description: "A robust investment tech platform built to simplify wealth creation for retail and HNI investors. Users can seamlessly invest in PMS, AIFs, and Smallcases, track performance, explore strategies, and access expert-curated insights—all from a single interface.",
     },
     {
       title: "Suraag Capital",
       image: "/assets/Suraag2.png",
-      href: "#",
+      href: "https://suraagcapital.com",
       description: "We serve as the tech backbone for Suraag Capital, architecting scalable data pipelines and AI-powered research engines for public-market investing",
     },
     {
       title: "RealEase",
       image: "/assets/RealEase-2.webp",
-      href: "#",
+      href: "https://realease.in",
       description: "We built a unified platform for RealEase to help real estate owners manage property data and legal documentation with ease. From smart uploads to centralized dashboards and secure sharing, the platform reduces legal friction and boosts operational clarity.",
     },
   ], []);
@@ -120,7 +120,7 @@ export default function OurProjects() {
                             {project.description}
                           </p>
                           <div className="pt-2">
-                            <a href={project.href} className="inline-flex items-center justify-center rounded-md px-6 py-3 text-sm font-semibold bg-black text-white/95 ring-1 ring-black/20 hover:opacity-90 transition-opacity">
+                            <a href={project.href} className="inline-flex items-center justify-center rounded-md px-6 py-3 text-sm font-semibold hover:opacity-90 transition-opacity" style={{ backgroundColor: '#ffffeb', color: backgrounds[activeIndex] }}>
                               View project
                             </a>
                           </div>
