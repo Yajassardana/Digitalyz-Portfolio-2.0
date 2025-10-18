@@ -26,6 +26,10 @@ body {
   color: var(--foreground);
   font-family: Arial, Helvetica, sans-serif;
   transition: background-color 400ms ease, color 400ms ease;
+  overflow-y: scroll;
+  overscroll-behavior-y: none;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
 }
 
 
@@ -33,6 +37,8 @@ body {
 html {
   scroll-behavior: smooth;
   scroll-snap-type: y proximity;
+  scroll-padding-top: 80px;
+  -webkit-overflow-scrolling: touch;
 }
 
 html:focus-within {
