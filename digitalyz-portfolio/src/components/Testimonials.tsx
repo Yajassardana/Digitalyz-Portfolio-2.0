@@ -1,10 +1,11 @@
 'use client';
 
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useRef } from 'react';
 
 export default function Testimonials() {
   const [currentIndex, setCurrentIndex] = useState(0);
   const [isMobile, setIsMobile] = useState(false);
+  const scrollContainerRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     const checkMobile = () => {
@@ -51,28 +52,41 @@ export default function Testimonials() {
     },
   ];
 
+  // Handle scroll to update current index
+  const handleScroll = () => {
+    if (!scrollContainerRef.current) return;
+    
+    const container = scrollContainerRef.current;
+    const scrollLeft = container.scrollLeft;
+    const cardWidth = container.scrollWidth / testimonials.length;
+    const newIndex = Math.round(scrollLeft / cardWidth);
+    
+    if (newIndex !== currentIndex && newIndex >= 0 && newIndex < testimonials.length) {
+      setCurrentIndex(newIndex);
+    }
+  };
+
+  // Scroll to specific testimonial
+  const scrollToTestimonial = (index: number) => {
+    if (!scrollContainerRef.current) return;
+    
+    const container = scrollContainerRef.current;
+    const cardWidth = container.scrollWidth / testimonials.length;
+    container.scrollTo({
+      left: index * cardWidth,
+      behavior: 'smooth'
+    });
+  };
+
   // Auto-rotate testimonials
   useEffect(() => {
     const interval = setInterval(() => {
-      setCurrentIndex((prev) => (prev + 1) % testimonials.length);
+      const nextIndex = (currentIndex + 1) % testimonials.length;
+      scrollToTestimonial(nextIndex);
     }, 4000);
 
     return () => clearInterval(interval);
-  }, [testimonials.length]);
-
-  const getVisibleTestimonials = () => {
-    const visible = [];
-    // Show 5 cards: 2 left, center, 2 right
-    for (let i = -2; i <= 2; i++) {
-      const index = (currentIndex + i + testimonials.length) % testimonials.length;
-      visible.push({
-        ...testimonials[index],
-        index: index,
-        position: i,
-      });
-    }
-    return visible;
-  };
+  }, [currentIndex, testimonials.length]);
 
   return (
     <section id="testimonials" className="testimonials-section">
@@ -81,36 +95,28 @@ export default function Testimonials() {
           <h2 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl xl:text-7xl leading-tight font-medium tracking-tight uppercase" style={{ color: '#ffffeb' }}>What clients say</h2>
         </div>
         
-        <div className="testimonials-carousel">
-          {getVisibleTestimonials().map((testimonial, i) => (
-            <div
-              key={`${testimonial.index}-${i}`}
-              className={`testimonial-card ${
-                testimonial.position === 0 ? 'testimonial-card--center' : 
-                testimonial.position === -1 || testimonial.position === 1 ? 'testimonial-card--side' :
-                'testimonial-card--edge'
-              }`}
-              style={{
-                transform: `translateX(${testimonial.position * (isMobile ? 110 : 130)}%) translateZ(${
-                  testimonial.position === 0 ? 0 : 
-                  testimonial.position === -1 || testimonial.position === 1 ? -20 : -40
-                }px) scale(${
-                  testimonial.position === 0 ? 1 : 
-                  testimonial.position === -1 || testimonial.position === 1 ? 0.85 : 0.7
-                })`,
-                opacity: testimonial.position === 0 ? 1 : 
-                         testimonial.position === -1 || testimonial.position === 1 ? 0.8 : 0.5,
-                zIndex: testimonial.position === 0 ? 3 : 
-                        testimonial.position === -1 || testimonial.position === 1 ? 2 : 1,
-              }}
-            >
-              <div className="testimonial-content">
-                <p className="testimonial-quote">{testimonial.quote}</p>
-                <div className="testimonial-line"></div>
-                <span className="testimonial-author">{testimonial.author}</span>
+        <div 
+          className="testimonials-scroll-container"
+          ref={scrollContainerRef}
+          onScroll={handleScroll}
+        >
+          <div className="testimonials-scroll-content">
+            {testimonials.map((testimonial, index) => (
+              <div
+                key={index}
+                className={`testimonial-card testimonial-card--scroll ${
+                  index === currentIndex ? 'testimonial-card--active' : ''
+                }`}
+                onClick={() => scrollToTestimonial(index)}
+              >
+                <div className="testimonial-content">
+                  <p className="testimonial-quote">{testimonial.quote}</p>
+                  <div className="testimonial-line"></div>
+                  <span className="testimonial-author">{testimonial.author}</span>
+                </div>
               </div>
-            </div>
-          ))}
+            ))}
+          </div>
         </div>
         
         <div className="testimonials-dots">
@@ -118,7 +124,7 @@ export default function Testimonials() {
             <button
               key={index}
               className={`testimonial-dot ${index === currentIndex ? 'testimonial-dot--active' : ''}`}
-              onClick={() => setCurrentIndex(index)}
+              onClick={() => scrollToTestimonial(index)}
               aria-label={`Go to testimonial ${index + 1}`}
             />
           ))}

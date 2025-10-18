@@ -17,7 +17,7 @@ export default function FinalSection() {
             />
           </div>
           <h2 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl xl:text-7xl leading-tight font-medium max-w-2xl" style={{ color: '#ffffeb' }}>
-            Partner with a developer agency that is as ambitious as you are.
+            Partner with a developer studio that is as ambitious as you are.
           </h2>
         </div>
 
