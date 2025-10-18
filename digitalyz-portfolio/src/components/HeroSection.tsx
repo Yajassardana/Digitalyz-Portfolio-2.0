@@ -66,11 +66,25 @@ export default function HeroSection({ onIntroComplete }: HeroSectionProps) {
   }, [onIntroComplete]);
 
   return (
-    <section className="w-full min-h-[calc(100vh-80px)] md:min-h-screen flex items-center justify-center px-6 py-16 md:py-0 relative overflow-hidden" style={{ backgroundColor: '#ffffeb' }}>
+    <section 
+      className="w-full min-h-[calc(100vh-80px)] md:min-h-screen flex items-center justify-center px-6 py-16 md:py-0 relative overflow-hidden hero-gradient-bg"
+      style={{ 
+        background: 'linear-gradient(135deg, #004278 0%, #0184f1 30%, #339cf3 70%, #99cdf9 100%)',
+        position: 'relative'
+      }}
+    >
+      {/* Background noise texture overlay */}
+      <div 
+        className="absolute inset-0 pointer-events-none"
+        style={{
+          background: `url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><defs><filter id="noiseFilter"><feTurbulence baseFrequency="0.9" numOctaves="4" stitchTiles="stitch"/></filter></defs><rect width="100%" height="100%" filter="url(%23noiseFilter)" opacity="0.1"/></svg>')`,
+          zIndex: 1
+        }}
+      />
 
       {/* Foreground content */}
       <div className="relative z-10 max-w-6xl mx-auto text-left">
-        <h1 className="text-4xl sm:text-5xl md:text-6xl lg:text-7xl xl:text-[96px] leading-none font-medium mb-4 md:mb-6" style={{ color: '#1d1c1b' }}>
+        <h1 className="text-4xl sm:text-5xl md:text-6xl lg:text-7xl xl:text-[96px] leading-none font-medium mb-4 md:mb-6" style={{ color: '#ffffeb' }}>
           <span
             className={`block will-change-transform transition-transform transition-opacity duration-600 ease-out ${
               lineOneVisible ? "translate-y-0 opacity-100" : "translate-y-8 opacity-0"
@@ -93,7 +107,7 @@ export default function HeroSection({ onIntroComplete }: HeroSectionProps) {
             className={`text-lg md:text-xl opacity-80 max-w-2xl transition-all duration-700 ease-out ${
               subVisible ? "translate-y-0 opacity-100" : "translate-y-3 opacity-0"
             }`}
-            style={{ color: '#1d1c1b' }}
+            style={{ color: '#ffffeb' }}
           >
             A developer studio built for ambitious founders
           </p>

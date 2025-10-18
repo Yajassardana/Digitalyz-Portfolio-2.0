@@ -78,7 +78,7 @@ export default function Testimonials() {
     <section id="testimonials" className="testimonials-section">
       <div className="testimonials-container">
         <div className="testimonials-heading">
-          <h2 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl xl:text-7xl leading-tight font-medium tracking-tight uppercase">What clients say</h2>
+          <h2 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl xl:text-7xl leading-tight font-medium tracking-tight uppercase" style={{ color: '#ffffeb' }}>What clients say</h2>
         </div>
         
         <div className="testimonials-carousel">
