@@ -121,7 +121,7 @@ function AccordionPanel({
       className="overflow-hidden will-change-[height,opacity] transition-[height,opacity] duration-300 ease-out"
       style={{ height: expanded ? inlineHeight : "0px", opacity: expanded ? 1 : 0.02 }}
     >
-      <div ref={contentRef} className="pt-4 md:pt-5 pr-8 text-base md:text-lg opacity-90 max-w-4xl">
+      <div ref={contentRef} className="pt-4 md:pt-5 pr-8 text-base md:text-lg opacity-90 max-w-4xl" style={{ color: '#1d1c1b' }}>
         {children}
       </div>
     </div>
@@ -136,17 +136,17 @@ export default function FAQSection() {
   };
 
   return (
-    <section className="w-full px-6 py-24 sm:py-28 md:py-32">
+    <section className="w-full px-6 py-24 sm:py-28 md:py-32" style={{ backgroundColor: '#ffffeb' }}>
       <div className="max-w-7xl mx-auto">
         {/* Heading */}
-        <h2 className="text-5xl sm:text-6xl md:text-7xl tracking-tight uppercase font-semibold select-none mb-8">
+        <h2 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl xl:text-7xl leading-tight font-medium tracking-tight uppercase select-none mb-8" style={{ color: '#1d1c1b' }}>
           FAQ'S
         </h2>
 
         {/* List with subtle separators between items */}
         <div
           className="divide-y"
-          style={{ borderColor: "color-mix(in srgb, var(--foreground) 20%, transparent)" }}
+          style={{ borderColor: "color-mix(in srgb, #1d1c1b 20%, transparent)" }}
         >
           {FAQS.map((item, index) => {
             const expanded = openIndex === index;
@@ -159,12 +159,12 @@ export default function FAQSection() {
                   aria-expanded={expanded}
                   aria-controls={panelId}
                   onClick={() => toggle(index)}
-                  className="w-full text-left flex items-center gap-4 md:gap-6 justify-between focus:outline-none group rounded-lg -mx-2 px-2 will-change-transform transition-transform duration-300 ease-out hover:scale-[1.03] md:hover:scale-[1.04] focus-visible:scale-[1.02] focus-visible:ring-2 focus-visible:ring-[color:var(--foreground)]/30"
+                  className="w-full text-left flex items-center gap-4 md:gap-6 justify-between focus:outline-none group rounded-lg -mx-2 px-2 will-change-transform transition-transform duration-300 ease-out hover:scale-[1.03] md:hover:scale-[1.04] focus-visible:scale-[1.02] focus-visible:ring-2 focus-visible:ring-[color:#1d1c1b]/30"
                 >
-                  <span className="flex-1 text-2xl sm:text-3xl md:text-4xl leading-tight">
+                  <span className="flex-1 text-2xl sm:text-3xl md:text-4xl leading-tight" style={{ color: '#1d1c1b' }}>
                     {item.question}
                   </span>
-                  <span className="shrink-0 text-[color:var(--foreground)]/80 group-hover:text-[color:var(--foreground)]">
+                  <span className="shrink-0 text-[color:#1d1c1b]/80 group-hover:text-[color:#1d1c1b]">
                     <Chevron expanded={expanded} />
                   </span>
                 </button>

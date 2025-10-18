@@ -1,76 +1,19 @@
 import Script from "next/script";
-import { useState } from "react";
 
 export default function CTASection() {
-  const [activeTab, setActiveTab] = useState<"call" | "form">("call");
   return (
-    <section id="contact" className="w-full px-6 py-24 sm:py-32 md:py-40 lg:py-48">
+    <section id="contact" className="w-full px-6 py-24 sm:py-32 md:py-40 lg:py-48" style={{ backgroundColor: '#ffffeb' }}>
       <div className="max-w-7xl mx-auto">
         {/* Heading and subheading */}
         <div className="max-w-3xl">
-          <h2 className="text-3xl sm:text-4xl md:text-5xl tracking-wide uppercase font-semibold">Help Us Catch Your Vision</h2>
-          <p className="mt-3 sm:mt-4 text-base sm:text-lg md:text-xl opacity-90">Schedule a call or reach out — whichever is easiest for you.</p>
+          <h2 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl xl:text-7xl leading-tight font-medium tracking-tight uppercase" style={{ color: '#1d1c1b' }}>Help Us <span className="text-blue-500 whitespace-nowrap">Catch Your Vision</span></h2>
+          <p className="mt-3 sm:mt-4 text-base sm:text-lg md:text-xl opacity-90" style={{ color: '#1d1c1b' }}>Schedule a call with us — let's discuss your vision.</p>
         </div>
 
-        {/* Choice helper */}
-        <div className="mt-12 text-center text-xs tracking-widest uppercase opacity-70">Choose one — OR — switch anytime</div>
-
-        {/* Tabs */}
-        <div className="mt-8 flex justify-center" role="tablist" aria-label="Contact options">
-          <div className="inline-flex rounded-lg border overflow-hidden">
-            <button
-              role="tab"
-              aria-selected={activeTab === "call"}
-              aria-controls="tab-panel-call"
-              className={`px-4 py-2 text-sm sm:text-base ${activeTab === "call" ? "bg-white text-black" : "bg-transparent"}`}
-              onClick={() => setActiveTab("call")}
-            >
-              Schedule a Call
-            </button>
-            <button
-              role="tab"
-              aria-selected={activeTab === "form"}
-              aria-controls="tab-panel-form"
-              className={`px-4 py-2 text-sm sm:text-base border-l ${activeTab === "form" ? "bg-white text-black" : "bg-transparent"}`}
-              onClick={() => setActiveTab("form")}
-            >
-              Fill the Form
-            </button>
-          </div>
-        </div>
-
-        {/* Panels */}
-        <div className="mt-10 space-y-10">
-          {/* Panel: Cal.com */}
-          <div
-            id="tab-panel-call"
-            role="tabpanel"
-            aria-labelledby="tab-call"
-            className={`${activeTab === "call" ? "block" : "hidden"}`}
-          >
-            <div className="rounded-lg overflow-hidden bg-[color:var(--background)]">
-              <div id="my-cal-inline-30min" className="w-full h-[70vh] sm:h-[600px]" />
-            </div>
-          </div>
-
-          {/* Panel: Tally */}
-          <div
-            id="tab-panel-form"
-            role="tabpanel"
-            aria-labelledby="tab-form"
-            className={`${activeTab === "form" ? "block" : "hidden"}`}
-          >
-            <div className="border rounded-lg overflow-hidden bg-[color:var(--background)]">
-              <div className="w-full h-[70vh] sm:h-[600px]">
-                <iframe
-                  title="Optional Tally form"
-                  src="about:blank"
-                  className="w-full h-full"
-                  loading="lazy"
-                  referrerPolicy="no-referrer-when-downgrade"
-                />
-              </div>
-            </div>
+        {/* Cal.com embed */}
+        <div className="mt-10">
+          <div className="rounded-lg overflow-hidden bg-[color:var(--background)]">
+            <div id="my-cal-inline-30min" className="w-full h-[70vh] sm:h-[600px]" />
           </div>
         </div>
       </div>

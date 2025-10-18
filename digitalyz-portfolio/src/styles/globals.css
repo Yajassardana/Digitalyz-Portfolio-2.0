@@ -1,8 +1,8 @@
 @import "tailwindcss";
 
 :root {
-  --background: #1d1c1b;
-  --foreground: #ffffeb;
+  --background: #ffffeb;
+  --foreground: #1d1c1b;
   --background-light: #ffffeb;
   --foreground-light: #1d1c1b;
 }
@@ -16,8 +16,8 @@
 
 @media (prefers-color-scheme: dark) {
   :root {
-    --background: #1d1c1b;
-    --foreground: #ffffeb;
+    --background: #ffffeb;
+    --foreground: #1d1c1b;
   }
 }
 
@@ -110,6 +110,23 @@ body.theme-light {
   .hero-animate-breathe {
     animation: none;
   }
+}
+
+/* Hero gradient background */
+.hero-gradient-bg {
+  background: linear-gradient(135deg, #004278 0%, #0184f1 30%, #339cf3 70%, #99cdf9 100%);
+  position: relative;
+}
+
+.hero-gradient-bg::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><defs><filter id="noiseFilter"><feTurbulence baseFrequency="0.9" numOctaves="4" stitchTiles="stitch"/></filter></defs><rect width="100%" height="100%" filter="url(%23noiseFilter)" opacity="0.1"/></svg>');
+  pointer-events: none;
 }
 
 /* Testimonials Section */
