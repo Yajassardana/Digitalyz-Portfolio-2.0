@@ -4,7 +4,7 @@ import { useEffect, useMemo, useRef, useState, useCallback } from "react";
 // Single full-screen project hero matching the reference
 export default function OurProjects() {
   const ctaHref = "#";
-  const backgrounds = useMemo(() => ["#99cdf9", "#339cf3", "#0184f1", "#004278"], []);
+  const backgrounds = useMemo(() => ["#7bb3f0", "#339cf3", "#0184f1", "#005a9c"], []);
   const projects = useMemo(() => [
     {
       title: "ScheduleX",
