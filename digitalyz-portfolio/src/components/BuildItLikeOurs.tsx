@@ -1,5 +1,5 @@
 "use client";
-import { useMemo } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 
 type Principle = {
   title: string;
@@ -40,20 +40,61 @@ export default function BuildItLikeOurs() {
           We Build It <span style={{ color: '#0184f1' }}>Like Its Ours</span>.
         </h2>
 
-        <ul
-          className="grid grid-cols-1 sm:grid-cols-2 gap-x-8 md:gap-x-12 gap-y-10 md:gap-y-14 divide-y sm:divide-y-0"
-          style={{ borderColor: "color-mix(in srgb, #1d1c1b 18%, transparent)" }}
-        >
-          {principles.map((item) => (
-            <li key={item.title} className="pt-8 pb-8 sm:pt-0 sm:px-8 md:px-10 space-y-3 md:space-y-4">
-              <h3 className="text-2xl md:text-3xl font-semibold" style={{ color: '#1d1c1b' }}>{item.title}</h3>
-              <p className="text-base md:text-lg opacity-90" style={{ color: '#1d1c1b' }}>{item.description}</p>
-            </li>
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-6 md:gap-8">
+          {principles.map((item, index) => (
+            <RevealOnView key={item.title} index={index}>
+              <div 
+                className="p-6 md:p-8 space-y-3 md:space-y-4 rounded-lg"
+                style={{ 
+                  backgroundColor: '#ffffeb',
+                  boxShadow: '0 8px 32px rgba(29, 28, 27, 0.15), 0 4px 16px rgba(29, 28, 27, 0.1)',
+                  border: '1px solid rgba(29, 28, 27, 0.1)'
+                }}
+              >
+                <h3 className="text-2xl md:text-3xl font-semibold" style={{ color: '#1d1c1b' }}>{item.title}</h3>
+                <p className="text-base md:text-lg opacity-90" style={{ color: '#1d1c1b' }}>{item.description}</p>
+              </div>
+            </RevealOnView>
           ))}
-        </ul>
+        </div>
       </div>
     </section>
   );
 }
 
+function RevealOnView({ children, index }: { children: React.ReactNode; index: number }) {
+  const ref = useRef<HTMLDivElement | null>(null);
+  const [visible, setVisible] = useState<boolean>(false);
+
+  useEffect(() => {
+    const node = ref.current;
+    if (!node) return;
+    const obs = new IntersectionObserver(
+      (entries) => {
+        for (const entry of entries) {
+          if (entry.isIntersecting) {
+            setVisible(true);
+            obs.disconnect();
+            break;
+          }
+        }
+      },
+      { threshold: 0.25 }
+    );
+    obs.observe(node);
+    return () => obs.disconnect();
+  }, []);
+
+  return (
+    <div
+      ref={ref}
+      className={`will-change-transform transition-[opacity,filter,transform] duration-700 ease-out ${
+        visible ? "opacity-100 blur-0 translate-y-0" : "opacity-40 blur-[2px] translate-y-6"
+      }`}
+      style={{ transitionDelay: visible ? `${index * 60}ms` : "0ms" }}
+    >
+      {children}
+    </div>
+  );
+}
 
