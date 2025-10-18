@@ -89,7 +89,7 @@ export default function ChallengesStatement() {
         {/* Right: Heading and Cards */}
         <div className="col-span-12 sm:col-span-11">
           <h2 className="text-left uppercase leading-[0.9] font-medium text-4xl sm:text-5xl md:text-6xl lg:text-7xl xl:text-8xl tracking-tight mb-10 md:mb-14">
-          If You’re Building, You’ve Probably Hit These Walls
+          If You're <span style={{ color: '#0184f1' }}>Building</span>, You've Probably <span style={{ color: '#0184f1', whiteSpace: 'nowrap' }}>Hit These Walls</span>
           </h2>
 
           <ul

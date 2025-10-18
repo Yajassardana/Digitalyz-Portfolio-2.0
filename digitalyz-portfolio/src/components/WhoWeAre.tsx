@@ -7,8 +7,7 @@ export default function WhoWeAre() {
           {/* Left: Description */}
           <div className="flex-1 max-w-md">
             <h2 className="leading-tight font-medium text-base sm:text-lg md:text-xl lg:text-xl xl:text-xl break-words hyphens-auto whitespace-normal">
-              <span className="block">We join founders as their embedded tech team, </span>
-              <span className="block">solving complex engineering problems </span>
+              <span className="block">We join founders as their embedded tech team, solving complex engineering problems </span>
               <span className="block"> and shaping products built to last.</span>
               {/* <span className="block">as much as speed.</span> */}
             </h2>
