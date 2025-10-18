@@ -91,7 +91,10 @@ export default function Testimonials() {
                 'testimonial-card--edge'
               }`}
               style={{
-                transform: `translateX(${testimonial.position * (isMobile ? 100 : 120)}%) scale(${
+                transform: `translateX(${testimonial.position * (isMobile ? 110 : 130)}%) translateZ(${
+                  testimonial.position === 0 ? 0 : 
+                  testimonial.position === -1 || testimonial.position === 1 ? -20 : -40
+                }px) scale(${
                   testimonial.position === 0 ? 1 : 
                   testimonial.position === -1 || testimonial.position === 1 ? 0.85 : 0.7
                 })`,
