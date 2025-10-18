@@ -11,25 +11,25 @@ export default function OurProjects() {
       title: "ScheduleX",
       image: "/assets/ScheduleX.png",
       href: "#",
-      description: "A comprehensive scheduling platform that streamlines appointment management and enhances productivity for businesses and individuals.",
+      description: "ScheduleX is an AI-powered scheduling platform built for private K–12 schools in the US - where legacy SIS systems fell short. Built entirely by us, it replaces months of manual work with conflict-free, optimized schedules in seconds.",
     },
     {
       title: "Green Portfolio",
       image: "/assets/GreenPortfolio.png",
       href: "#",
-      description: "An innovative portfolio management system focused on sustainable investments and environmental impact tracking.",
+      description: "A robust investment tech platform built to simplify wealth creation for retail and HNI investors. Users can seamlessly invest in PMS, AIFs, and Smallcases, track performance, explore strategies, and access expert-curated insights—all from a single interface.",
     },
     {
       title: "Suraag Capital",
       image: "/assets/Suraag2.png",
       href: "#",
-      description: "A financial services platform providing comprehensive investment solutions and wealth management services.",
+      description: "We serve as the tech backbone for Suraag Capital, architecting scalable data pipelines and AI-powered research engines for public-market investing",
     },
     {
       title: "RealEase",
       image: "/assets/RealEase-2.webp",
       href: "#",
-      description: "A modern real estate platform that simplifies property search, management, and transaction processes.",
+      description: "We built a unified platform for RealEase to help real estate owners manage property data and legal documentation with ease. From smart uploads to centralized dashboards and secure sharing, the platform reduces legal friction and boosts operational clarity.",
     },
   ], []);
 
