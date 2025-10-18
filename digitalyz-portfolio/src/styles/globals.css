@@ -32,10 +32,52 @@ body {
 
 html {
   scroll-behavior: smooth;
+  scroll-snap-type: y proximity;
 }
 
 html:focus-within {
   scroll-behavior: smooth;
+}
+
+/* Improve scroll performance */
+* {
+  scroll-behavior: smooth;
+}
+
+/* Optimize Our Work section performance */
+#our-work {
+  contain: layout style paint;
+  will-change: transform;
+}
+
+#our-work .sticky {
+  contain: layout style paint;
+  backface-visibility: hidden;
+  transform: translateZ(0);
+}
+
+/* Reduce scroll speed for smoother experience */
+html {
+  scroll-padding-top: 0;
+  scroll-padding-bottom: 0;
+}
+
+/* Custom scroll behavior for gentler movement */
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+    /* Add momentum scrolling for iOS */
+    -webkit-overflow-scrolling: touch;
+  }
+}
+
+/* Scroll snap utilities */
+.snap-start {
+  scroll-snap-align: start;
+}
+
+.snap-always {
+  scroll-snap-stop: always;
 }
 
 /* Sticky CTA attention pulse (subtle) */

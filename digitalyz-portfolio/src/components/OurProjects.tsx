@@ -1,10 +1,9 @@
 import Image from "next/image";
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useEffect, useMemo, useRef, useState, useCallback } from "react";
 
 // Single full-screen project hero matching the reference
 export default function OurProjects() {
   const ctaHref = "#";
-  // const titles = useMemo(() => ["ScheduleX", "Vyaapti", "RealEase", "Green Portfolio"], []);
   const backgrounds = useMemo(() => ["#99cdf9", "#339cf3", "#0184f1", "#004278"], []);
   const projects = useMemo(() => [
     {
@@ -34,15 +33,20 @@ export default function OurProjects() {
   ], []);
 
   const [activeIndex, setActiveIndex] = useState(0);
-  const stepsRef = useRef<HTMLDivElement | null>(null);
   const sectionRef = useRef<HTMLElement | null>(null);
+  const rafRef = useRef<number | null>(null);
+  const lastScrollYRef = useRef<number>(0);
 
-  // Derive active index from scroll position relative to the section (with hysteresis and rAF)
-  useEffect(() => {
-    let ticking = false;
-    const compute = () => {
+  // Optimized scroll handler with RAF throttling
+  const handleScroll = useCallback(() => {
+    if (rafRef.current) {
+      cancelAnimationFrame(rafRef.current);
+    }
+    
+    rafRef.current = requestAnimationFrame(() => {
       const section = sectionRef.current;
       if (!section) return;
+      
       const stepCount = projects.length;
       const rect = section.getBoundingClientRect();
       const viewportH = window.innerHeight || 1;
@@ -50,28 +54,31 @@ export default function OurProjects() {
       const centerY = window.scrollY + viewportH * 0.5;
       const raw = (centerY - sectionTop) / viewportH;
       const clamped = Math.max(0, Math.min(stepCount - 1, raw));
+      
       setActiveIndex((prev) => {
-        // hysteresis: require 0.6 of a step before switching
-        if (clamped > prev + 0.6 && prev < stepCount - 1) return prev + 1;
-        if (clamped < prev - 0.6 && prev > 0) return prev - 1;
+        // hysteresis: require 0.5 of a step before switching for smoother transitions
+        if (clamped > prev + 0.5 && prev < stepCount - 1) return prev + 1;
+        if (clamped < prev - 0.5 && prev > 0) return prev - 1;
         return prev;
       });
-      ticking = false;
-    };
-    const onScroll = () => {
-      if (!ticking) {
-        ticking = true;
-        requestAnimationFrame(compute);
+    });
+  }, [projects.length]);
+
+  useEffect(() => {
+    window.addEventListener("scroll", handleScroll, { passive: true });
+    window.addEventListener("resize", handleScroll, { passive: true });
+    
+    // Initial calculation
+    handleScroll();
+    
+    return () => {
+      window.removeEventListener("scroll", handleScroll);
+      window.removeEventListener("resize", handleScroll);
+      if (rafRef.current) {
+        cancelAnimationFrame(rafRef.current);
       }
     };
-    window.addEventListener("scroll", onScroll, { passive: true });
-    window.addEventListener("resize", onScroll);
-    compute();
-    return () => {
-      window.removeEventListener("scroll", onScroll);
-      window.removeEventListener("resize", onScroll);
-    };
-  }, [projects.length]);
+  }, [handleScroll]);
 
   return (
     <section id="our-work" ref={sectionRef} className="w-full text-white">
@@ -143,7 +150,7 @@ export default function OurProjects() {
         </div>
 
         {/* Scroll steps placed after sticky so distance is consumed while pinned */}
-        <div ref={stepsRef} aria-hidden className="pointer-events-none">
+        <div aria-hidden className="pointer-events-none">
           {projects.map((_, idx) => (
             <div key={idx} data-step={idx} className="h-[100vh]" />
           ))}

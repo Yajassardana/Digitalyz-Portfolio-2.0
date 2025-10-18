@@ -40,7 +40,30 @@ export default function StickyCTA() {
   const handleClick = useCallback(() => {
     const el = document.getElementById("contact");
     if (el) {
-      el.scrollIntoView({ behavior: "smooth", block: "start" });
+      // Custom smooth scroll with reduced speed
+      const startPosition = window.pageYOffset;
+      const targetPosition = el.offsetTop;
+      const distance = targetPosition - startPosition;
+      const duration = Math.min(Math.abs(distance) * 0.8, 2000); // Reduced speed factor
+      
+      let startTime: number | null = null;
+      
+      const animateScroll = (currentTime: number) => {
+        if (startTime === null) startTime = currentTime;
+        const timeElapsed = currentTime - startTime;
+        const progress = Math.min(timeElapsed / duration, 1);
+        
+        // Easing function for smoother animation
+        const easeInOutCubic = (t: number) => t < 0.5 ? 4 * t * t * t : (t - 1) * (2 * t - 2) * (2 * t - 2) + 1;
+        
+        window.scrollTo(0, startPosition + distance * easeInOutCubic(progress));
+        
+        if (progress < 1) {
+          requestAnimationFrame(animateScroll);
+        }
+      };
+      
+      requestAnimationFrame(animateScroll);
     } else {
       window.location.hash = "contact";
     }
