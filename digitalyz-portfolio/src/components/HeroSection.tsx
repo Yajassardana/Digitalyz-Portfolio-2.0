@@ -37,26 +37,22 @@ export default function HeroSection({ onIntroComplete }: HeroSectionProps) {
       };
     }
 
-    // Staggered reveal: line 1 -> line 2 -> subheading
+    // Staggered reveal: line 1 -> line 2 -> subheading + nav (together)
     const t1 = window.setTimeout(() => setLineOneVisible(true), 100);
     const t2 = window.setTimeout(() => setLineTwoVisible(true), 600); // +800ms anim => ~1400ms complete
     const t3 = window.setTimeout(() => {
       setSubVisible(true);
-    }, 1500); // start sub after heading finished
-
-    // After subheading shown, fire callback similar to previous timing
-    const tDone = window.setTimeout(() => {
+      // Fire callback immediately with subheading so nav appears together
       if (!hasNotifiedRef.current) {
         hasNotifiedRef.current = true;
         onIntroComplete?.();
       }
-    }, 2400); // subheading anim (800ms) completes after starting at 1500ms
+    }, 1500); // start sub and nav at the same time
 
     return () => {
       window.clearTimeout(t1);
       window.clearTimeout(t2);
       window.clearTimeout(t3);
-      window.clearTimeout(tDone);
     };
   }, [onIntroComplete]);
 
