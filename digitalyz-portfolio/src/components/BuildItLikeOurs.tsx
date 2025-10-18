@@ -44,12 +44,7 @@ export default function BuildItLikeOurs() {
           {principles.map((item, index) => (
             <RevealOnView key={item.title} index={index}>
               <div 
-                className="p-6 md:p-8 space-y-3 md:space-y-4 rounded-lg"
-                style={{ 
-                  backgroundColor: '#ffffeb',
-                  boxShadow: '0 8px 32px rgba(29, 28, 27, 0.15), 0 4px 16px rgba(29, 28, 27, 0.1)',
-                  border: '1px solid rgba(29, 28, 27, 0.1)'
-                }}
+                className="p-6 md:p-8 space-y-3 md:space-y-4 rounded-lg md:rounded-none shadow-[0_8px_32px_rgba(29,28,27,0.15),0_4px_16px_rgba(29,28,27,0.1)] md:shadow-none border border-[rgba(29,28,27,0.1)] md:border-none bg-[#ffffeb] md:bg-transparent"
               >
                 <h3 className="text-2xl md:text-3xl font-semibold" style={{ color: '#1d1c1b' }}>{item.title}</h3>
                 <p className="text-base md:text-lg opacity-90" style={{ color: '#1d1c1b' }}>{item.description}</p>
