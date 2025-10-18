@@ -37,11 +37,11 @@ export default function BuildItLikeOurs() {
     <section className="w-full px-6 py-24 sm:py-32 md:py-36" style={{ backgroundColor: '#ffffeb' }}>
       <div className="max-w-7xl mx-auto">
         <h2 className="uppercase leading-[0.9] font-medium text-5xl sm:text-6xl md:text-7xl lg:text-8xl xl:text-[120px] tracking-tight mb-14 md:mb-20" style={{ color: '#1d1c1b' }}>
-          We Build It <span style={{ color: '#0184f1' }}>Like It Ours</span>.
+          We Build It <span style={{ color: '#0184f1' }}>Like Its Ours</span>.
         </h2>
 
         <ul
-          className="grid grid-cols-1 sm:grid-cols-2 gap-x-8 md:gap-x-12 gap-y-10 md:gap-y-14 divide-y sm:divide-y-0 sm:divide-x"
+          className="grid grid-cols-1 sm:grid-cols-2 gap-x-8 md:gap-x-12 gap-y-10 md:gap-y-14 divide-y sm:divide-y-0"
           style={{ borderColor: "color-mix(in srgb, #1d1c1b 18%, transparent)" }}
         >
           {principles.map((item) => (

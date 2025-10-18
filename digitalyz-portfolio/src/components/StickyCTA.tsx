@@ -6,22 +6,22 @@ export default function StickyCTA() {
   useEffect(() => {
     if (typeof window === "undefined") return;
 
-    const challenges = document.getElementById("challenges-statement");
-    const testimonials = document.getElementById("testimonials");
-    if (!challenges || !testimonials) {
+    const heroSection = document.getElementById("hero-section");
+    const ctaSection = document.getElementById("contact");
+    if (!heroSection || !ctaSection) {
       setVisible(true);
       return;
     }
 
     const update = () => {
-      const rectChallenges = challenges.getBoundingClientRect();
-      const rectTestimonials = testimonials.getBoundingClientRect();
+      const rectHero = heroSection.getBoundingClientRect();
+      const rectCTA = ctaSection.getBoundingClientRect();
       const viewportH = window.innerHeight || document.documentElement.clientHeight;
 
-      const challengesPassed = rectChallenges.bottom <= 0; // challenges-statement fully out of view above
-      const testimonialsEntered = rectTestimonials.top <= viewportH && rectTestimonials.bottom >= 0; // Testimonials intersecting viewport
+      const heroPassed = rectHero.bottom <= 0; // hero-section fully out of view above
+      const ctaEntered = rectCTA.top <= viewportH && rectCTA.bottom >= 0; // CTA section intersecting viewport
 
-      setVisible(challengesPassed && !testimonialsEntered);
+      setVisible(heroPassed && !ctaEntered);
     };
 
     update();

@@ -67,6 +67,7 @@ export default function HeroSection({ onIntroComplete }: HeroSectionProps) {
 
   return (
     <section 
+      id="hero-section"
       className="w-full min-h-screen flex items-center justify-center px-6 py-16 md:py-0 relative overflow-hidden hero-gradient-bg"
       style={{ 
         background: 'linear-gradient(135deg, #004278 0%, #0184f1 30%, #339cf3 70%, #99cdf9 100%)',

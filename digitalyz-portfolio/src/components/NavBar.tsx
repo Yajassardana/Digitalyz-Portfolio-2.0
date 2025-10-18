@@ -63,7 +63,7 @@ export default function NavBar({ introShown = true }: NavBarProps) {
           <div className="hidden md:block justify-self-end">
             <a
               href="#contact"
-              className="inline-flex items-center justify-center rounded-md px-3 py-1.5 text-sm font-semibold bg-[#1d1c1b] text-[#ffffeb] hover:opacity-90"
+              className="inline-flex items-center justify-center rounded-full px-3 py-1.5 text-sm font-semibold bg-[#0184f1] text-[#ffffeb] hover:opacity-90"
             >
               Work With Us
             </a>
@@ -138,7 +138,7 @@ export default function NavBar({ introShown = true }: NavBarProps) {
             <div className="mt-3">
               <a
                 href="#contact"
-                className="inline-flex w-full items-center justify-center rounded-md px-4 py-2 text-sm font-semibold transition-colors bg-[#ffffeb] text-[#1d1c1b] hover:opacity-90"
+                className="inline-flex w-full items-center justify-center rounded-full px-4 py-2 text-sm font-semibold transition-colors bg-[#0184f1] text-[#ffffeb] hover:opacity-90"
               >
                 Work With Us
               </a>
