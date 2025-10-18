@@ -8,6 +8,23 @@ type NavBarProps = {
 export default function NavBar({ introShown = true }: NavBarProps) {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
 
+  const handleLinkClick = (e: React.MouseEvent<HTMLAnchorElement>) => {
+    const href = e.currentTarget.getAttribute('href');
+    if (href && href.startsWith('#')) {
+      e.preventDefault();
+      const targetId = href.substring(1);
+      const targetElement = document.getElementById(targetId);
+      if (targetElement) {
+        targetElement.scrollIntoView({ 
+          behavior: 'smooth', 
+          block: 'start' 
+        });
+      }
+      // Close mobile menu after clicking a link
+      setIsMenuOpen(false);
+    }
+  };
+
   return (
     <nav
       className={
@@ -43,17 +60,17 @@ export default function NavBar({ introShown = true }: NavBarProps) {
           {/* Middle: Nav Links (desktop) */}
           <ul className="hidden md:flex items-center text-sm font-medium gap-4 justify-self-center">
             <li>
-              <a href="#who-we-are" className="hover:opacity-90 transition-opacity">
+              <a href="#who-we-are" onClick={handleLinkClick} className="hover:opacity-90 transition-opacity">
                 Who We Are
               </a>
             </li>
             <li>
-              <a href="#our-work" className="hover:opacity-90 transition-opacity">
+              <a href="#our-work" onClick={handleLinkClick} className="hover:opacity-90 transition-opacity">
                 Our Work
               </a>
             </li>
             <li>
-              <a href="#faq" className="hover:opacity-90 transition-opacity">
+              <a href="#faq" onClick={handleLinkClick} className="hover:opacity-90 transition-opacity">
                 FAQ
               </a>
             </li>
@@ -63,6 +80,7 @@ export default function NavBar({ introShown = true }: NavBarProps) {
           <div className="hidden md:block justify-self-end">
             <a
               href="#contact"
+              onClick={handleLinkClick}
               className="inline-flex items-center justify-center rounded-full px-3 py-1.5 text-sm font-semibold bg-[#0184f1] text-[#ffffeb] hover:opacity-90"
             >
               Work With Us
@@ -121,17 +139,17 @@ export default function NavBar({ introShown = true }: NavBarProps) {
           <div className="md:hidden mt-3 rounded-md p-3 bg-[#1d1c1b] text-[#ffffeb] shadow-sm ring-1 ring-[#2a2927]">
             <ul className="flex flex-col gap-3 text-sm font-medium">
               <li>
-                <a href="#who-we-are" className="block px-1 py-1 hover:opacity-90">
+                <a href="#who-we-are" onClick={handleLinkClick} className="block px-1 py-1 hover:opacity-90">
                   Who We Are
                 </a>
               </li>
               <li>
-                <a href="#our-work" className="block px-1 py-1 hover:opacity-90">
+                <a href="#our-work" onClick={handleLinkClick} className="block px-1 py-1 hover:opacity-90">
                   Our Work
                 </a>
               </li>
               <li>
-                <a href="#faq" className="block px-1 py-1 hover:opacity-90">
+                <a href="#faq" onClick={handleLinkClick} className="block px-1 py-1 hover:opacity-90">
                   FAQ
                 </a>
               </li>
@@ -139,6 +157,7 @@ export default function NavBar({ introShown = true }: NavBarProps) {
             <div className="mt-3">
               <a
                 href="#contact"
+                onClick={handleLinkClick}
                 className="inline-flex w-full items-center justify-center rounded-full px-4 py-2 text-sm font-semibold transition-colors bg-[#0184f1] text-[#ffffeb] hover:opacity-90"
               >
                 Work With Us

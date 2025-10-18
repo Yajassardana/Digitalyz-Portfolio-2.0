@@ -16,7 +16,7 @@ export default function OurProjects() {
     {
       title: "Green Portfolio",
       image: "/assets/GreenPortfolio.png",
-      href: "https://greenportfolio.in",
+      href: "https://greenportfolio.co/",
       description: "A robust investment tech platform built to simplify wealth creation for retail and HNI investors. Users can seamlessly invest in PMS, AIFs, and Smallcases, track performance, explore strategies, and access expert-curated insights—all from a single interface.",
     },
     {
@@ -92,7 +92,7 @@ export default function OurProjects() {
                 const opacity = isActive ? "opacity-100" : "opacity-0";
 
                 return (
-                  <div key={project.title} className={`absolute inset-0 transition-all duration-500 ease-out will-change-transform ${translate} ${scale} ${opacity}`} aria-hidden={!isActive}>
+                  <div key={project.title} className={`absolute inset-0 transition-all duration-500 ease-out will-change-transform ${translate} ${scale} ${opacity} ${isActive ? 'pointer-events-auto' : 'pointer-events-none'}`}>
                     {/* Main content container */}
                     <div className="flex flex-col lg:items-center justify-center min-h-full px-6">
                       {/* Project title - positioned differently for mobile vs desktop */}
@@ -122,7 +122,13 @@ export default function OurProjects() {
                             {project.description}
                           </p>
                           <div className="pt-2">
-                            <a href={project.href} className="inline-flex items-center justify-center rounded-md px-6 py-3 text-sm font-semibold hover:opacity-90 transition-opacity" style={{ backgroundColor: '#ffffeb', color: backgrounds[activeIndex] }}>
+                            <a 
+                              href={project.href} 
+                              target="_blank" 
+                              rel="noopener noreferrer"
+                              className="inline-flex items-center justify-center rounded-md px-6 py-3 text-sm font-semibold hover:opacity-90 transition-opacity cursor-pointer" 
+                              style={{ backgroundColor: '#ffffeb', color: backgrounds[activeIndex] }}
+                            >
                               View project
                             </a>
                           </div>

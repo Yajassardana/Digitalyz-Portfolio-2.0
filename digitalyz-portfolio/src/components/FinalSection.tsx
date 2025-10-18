@@ -1,7 +1,20 @@
 import Image from "next/image";
-import Link from "next/link";
 
 export default function FinalSection() {
+  const handleLinkClick = (e: React.MouseEvent<HTMLAnchorElement>) => {
+    const href = e.currentTarget.getAttribute('href');
+    if (href && href.startsWith('#')) {
+      e.preventDefault();
+      const targetId = href.substring(1);
+      const targetElement = document.getElementById(targetId);
+      if (targetElement) {
+        targetElement.scrollIntoView({ 
+          behavior: 'smooth', 
+          block: 'start' 
+        });
+      }
+    }
+  };
   return (
     <section className="w-full px-6 py-24 sm:py-32 md:py-40 lg:py-48 md:min-h-[50vh] lg:min-h-[70vh]" style={{ backgroundColor: '#000000' }}>
       <div className="w-full max-w-7xl mx-auto flex flex-col md:flex-row items-start justify-between gap-12">
@@ -29,16 +42,16 @@ export default function FinalSection() {
               <h3 className="text-xs tracking-widest uppercase mb-6 opacity-80" style={{ color: '#ffffeb' }}>Navigate</h3>
               <ul className="space-y-4 text-lg md:text-xl">
                 <li>
-                  <Link href="#" className="hover:underline" style={{ color: '#ffffeb' }}>HomePage</Link>
+                  <a href="#hero-section" onClick={handleLinkClick} className="hover:underline" style={{ color: '#ffffeb' }}>HomePage</a>
                 </li>
                 <li>
-                  <Link href="#work" className="hover:underline" style={{ color: '#ffffeb' }}>Work</Link>
+                  <a href="#our-work" onClick={handleLinkClick} className="hover:underline" style={{ color: '#ffffeb' }}>Work</a>
                 </li>
                 <li>
-                  <Link href="#about" className="hover:underline" style={{ color: '#ffffeb' }}>About</Link>
+                  <a href="#who-we-are" onClick={handleLinkClick} className="hover:underline" style={{ color: '#ffffeb' }}>About</a>
                 </li>
                 <li>
-                  <Link href="#contact" className="hover:underline" style={{ color: '#ffffeb' }}>Contact Us</Link>
+                  <a href="#contact" onClick={handleLinkClick} className="hover:underline" style={{ color: '#ffffeb' }}>Contact Us</a>
                 </li>
               </ul>
             </nav>

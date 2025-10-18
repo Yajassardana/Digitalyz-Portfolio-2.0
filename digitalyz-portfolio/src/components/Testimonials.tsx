@@ -5,6 +5,7 @@ import { useState, useEffect, useRef } from 'react';
 export default function Testimonials() {
   const [currentIndex, setCurrentIndex] = useState(0);
   const [isMobile, setIsMobile] = useState(false);
+  const [isTransitioning, setIsTransitioning] = useState(false);
   const scrollContainerRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
@@ -17,7 +18,7 @@ export default function Testimonials() {
     return () => window.removeEventListener('resize', checkMobile);
   }, []);
   
-  const testimonials = [
+  const originalTestimonials = [
     {
       quote: "Digitalyz elevated our product experience while keeping the roadmap moving.",
       author: "Product Lead, SaaS",
@@ -52,41 +53,86 @@ export default function Testimonials() {
     },
   ];
 
-  // Handle scroll to update current index
+  // Create infinite scroll testimonials by duplicating the array
+  const testimonials = [...originalTestimonials, ...originalTestimonials, ...originalTestimonials];
+
+  // Handle scroll to update current index and infinite scroll
   const handleScroll = () => {
-    if (!scrollContainerRef.current) return;
+    if (!scrollContainerRef.current || isTransitioning) return;
     
     const container = scrollContainerRef.current;
     const scrollLeft = container.scrollLeft;
     const cardWidth = container.scrollWidth / testimonials.length;
     const newIndex = Math.round(scrollLeft / cardWidth);
     
-    if (newIndex !== currentIndex && newIndex >= 0 && newIndex < testimonials.length) {
-      setCurrentIndex(newIndex);
+    // Calculate the actual index within the original testimonials
+    const actualIndex = newIndex % originalTestimonials.length;
+    
+    if (actualIndex !== currentIndex) {
+      setCurrentIndex(actualIndex);
+    }
+    
+    // Handle infinite scroll - when reaching the end, jump back to the middle
+    const totalCards = testimonials.length;
+    const cardsPerSet = originalTestimonials.length;
+    
+    if (newIndex >= cardsPerSet * 2) {
+      // We're in the third set, jump back to the middle of the second set
+      setIsTransitioning(true);
+      container.scrollTo({
+        left: cardsPerSet * cardWidth,
+        behavior: 'instant'
+      });
+      setTimeout(() => setIsTransitioning(false), 50);
+    } else if (newIndex < cardsPerSet) {
+      // We're in the first set, jump to the middle of the second set
+      setIsTransitioning(true);
+      container.scrollTo({
+        left: cardsPerSet * cardWidth,
+        behavior: 'instant'
+      });
+      setTimeout(() => setIsTransitioning(false), 50);
     }
   };
 
-  // Scroll to specific testimonial
+  // Scroll to specific testimonial (works with infinite scroll)
   const scrollToTestimonial = (index: number) => {
     if (!scrollContainerRef.current) return;
     
     const container = scrollContainerRef.current;
     const cardWidth = container.scrollWidth / testimonials.length;
+    const cardsPerSet = originalTestimonials.length;
+    
+    // Calculate the target position in the middle set
+    const targetPosition = (cardsPerSet + index) * cardWidth;
+    
     container.scrollTo({
-      left: index * cardWidth,
+      left: targetPosition,
       behavior: 'smooth'
     });
   };
 
-  // Auto-rotate testimonials
+  // Auto-rotate testimonials (works with infinite scroll)
   useEffect(() => {
     const interval = setInterval(() => {
-      const nextIndex = (currentIndex + 1) % testimonials.length;
+      const nextIndex = (currentIndex + 1) % originalTestimonials.length;
       scrollToTestimonial(nextIndex);
     }, 4000);
 
     return () => clearInterval(interval);
-  }, [currentIndex, testimonials.length]);
+  }, [currentIndex, originalTestimonials.length]);
+
+  // Initialize scroll position to the middle set for infinite scroll
+  useEffect(() => {
+    if (scrollContainerRef.current) {
+      const container = scrollContainerRef.current;
+      const cardWidth = container.scrollWidth / testimonials.length;
+      const cardsPerSet = originalTestimonials.length;
+      
+      // Start in the middle set
+      container.scrollLeft = cardsPerSet * cardWidth;
+    }
+  }, []);
 
   return (
     <section id="testimonials" className="testimonials-section">
@@ -96,7 +142,7 @@ export default function Testimonials() {
         </div>
         
         <div 
-          className="testimonials-scroll-container"
+          className={`testimonials-scroll-container ${isTransitioning ? 'transitioning' : ''}`}
           ref={scrollContainerRef}
           onScroll={handleScroll}
         >
@@ -120,7 +166,7 @@ export default function Testimonials() {
         </div>
         
         <div className="testimonials-dots">
-          {testimonials.map((_, index) => (
+          {originalTestimonials.map((_, index) => (
             <button
               key={index}
               className={`testimonial-dot ${index === currentIndex ? 'testimonial-dot--active' : ''}`}

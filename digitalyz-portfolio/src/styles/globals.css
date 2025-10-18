@@ -30,6 +30,10 @@ body {
 
 
 
+html {
+  scroll-behavior: smooth;
+}
+
 html:focus-within {
   scroll-behavior: smooth;
 }
@@ -163,6 +167,10 @@ body.theme-light {
 
 .testimonials-scroll-container::-webkit-scrollbar {
   display: none;
+}
+
+.testimonials-scroll-container.transitioning {
+  scroll-behavior: auto;
 }
 
 .testimonials-scroll-content {
