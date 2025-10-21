@@ -21,13 +21,13 @@ export default function OurProjects() {
     {
       title: "Suraag Capital",
       image: "/assets/Suraag2.png",
-      href: "https://suraagcapital.com",
+      href: "https://www.suraagcapital.com/",
       description: "We serve as the tech backbone for Suraag Capital, architecting scalable data pipelines and AI-powered research engines for public-market investing",
     },
     {
       title: "RealEase",
       image: "/assets/RealEase-2.webp",
-      href: "https://realease.in",
+      href: "https://www.example.com/",
       description: "We built a unified platform for RealEase to help real estate owners manage property data and legal documentation with ease. From smart uploads to centralized dashboards and secure sharing, the platform reduces legal friction and boosts operational clarity.",
     },
   ], []);
