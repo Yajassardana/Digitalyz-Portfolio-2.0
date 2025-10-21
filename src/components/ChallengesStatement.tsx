@@ -30,7 +30,7 @@ export default function ChallengesStatement() {
         "You know what you want to build — but translating that into scalable systems can be messy. The gap between vision and implementation slows everything down."
       },
       {
-        heading: "Integrations Turn Messy, Fast",
+        heading: "Complexity Compounds Fast",
         body:
         "As your product grows, so does the complexity — APIs, data pipelines, infra, monitoring, security. Every new layer adds friction if it’s not architected right from the start."
       },

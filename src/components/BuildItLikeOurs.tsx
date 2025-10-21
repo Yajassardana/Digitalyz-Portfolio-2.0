@@ -37,7 +37,7 @@ export default function BuildItLikeOurs() {
     <section className="w-full px-6 py-24 sm:py-32 md:py-36" style={{ backgroundColor: '#ffffeb' }}>
       <div className="max-w-7xl mx-auto">
         <h2 className="uppercase leading-[0.9] font-medium text-5xl sm:text-6xl md:text-7xl lg:text-8xl xl:text-[120px] tracking-tight mb-14 md:mb-20" style={{ color: '#1d1c1b' }}>
-          We Build It <span style={{ color: '#0184f1' }}>Like Its Ours</span>.
+          We Build It <span style={{ color: '#0184f1' }}>Like It's Ours</span>.
         </h2>
 
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-6 md:gap-8">
