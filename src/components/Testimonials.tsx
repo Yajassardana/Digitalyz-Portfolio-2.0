@@ -4,21 +4,10 @@ import { useState, useEffect, useRef } from 'react';
 
 export default function Testimonials() {
   const [currentIndex, setCurrentIndex] = useState(0);
-  const [isMobile, setIsMobile] = useState(false);
-  const [isTransitioning, setIsTransitioning] = useState(false);
   const scrollContainerRef = useRef<HTMLDivElement>(null);
+  const autoRotateRef = useRef<NodeJS.Timeout | null>(null);
 
-  useEffect(() => {
-    const checkMobile = () => {
-      setIsMobile(window.innerWidth < 768);
-    };
-    
-    checkMobile();
-    window.addEventListener('resize', checkMobile);
-    return () => window.removeEventListener('resize', checkMobile);
-  }, []);
-  
-  const originalTestimonials = [
+  const testimonials = [
     {
       quote: "Digitalyz elevated our product experience while keeping the roadmap moving.",
       author: "Product Lead, SaaS",
@@ -53,86 +42,84 @@ export default function Testimonials() {
     },
   ];
 
-  // Create infinite scroll testimonials by duplicating the array
-  const testimonials = [...originalTestimonials, ...originalTestimonials, ...originalTestimonials];
-
-  // Handle scroll to update current index and infinite scroll
+  // Update current index based on which card is centered in the viewport
   const handleScroll = () => {
-    if (!scrollContainerRef.current || isTransitioning) return;
+    if (!scrollContainerRef.current) return;
     
     const container = scrollContainerRef.current;
     const scrollLeft = container.scrollLeft;
-    const cardWidth = container.scrollWidth / testimonials.length;
-    const newIndex = Math.round(scrollLeft / cardWidth);
+    const containerWidth = container.offsetWidth;
     
-    // Calculate the actual index within the original testimonials
-    const actualIndex = newIndex % originalTestimonials.length;
+    // Find which card is closest to the center
+    const cards = container.querySelectorAll('.testimonial-card');
+    const containerCenter = scrollLeft + containerWidth / 2;
     
-    if (actualIndex !== currentIndex) {
-      setCurrentIndex(actualIndex);
-    }
+    let closestIndex = 0;
+    let closestDistance = Infinity;
     
-    // Handle infinite scroll - when reaching the end, jump back to the middle
-    const totalCards = testimonials.length;
-    const cardsPerSet = originalTestimonials.length;
+    cards.forEach((card, index) => {
+      const cardElement = card as HTMLElement;
+      const cardLeft = cardElement.offsetLeft;
+      const cardCenter = cardLeft + cardElement.offsetWidth / 2;
+      const distance = Math.abs(containerCenter - cardCenter);
+      
+      if (distance < closestDistance) {
+        closestDistance = distance;
+        closestIndex = index;
+      }
+    });
     
-    if (newIndex >= cardsPerSet * 2) {
-      // We're in the third set, jump back to the middle of the second set
-      setIsTransitioning(true);
-      container.scrollTo({
-        left: cardsPerSet * cardWidth,
-        behavior: 'instant'
-      });
-      setTimeout(() => setIsTransitioning(false), 50);
-    } else if (newIndex < cardsPerSet) {
-      // We're in the first set, jump to the middle of the second set
-      setIsTransitioning(true);
-      container.scrollTo({
-        left: cardsPerSet * cardWidth,
-        behavior: 'instant'
-      });
-      setTimeout(() => setIsTransitioning(false), 50);
+    if (closestIndex !== currentIndex) {
+      setCurrentIndex(closestIndex);
     }
   };
 
-  // Scroll to specific testimonial (works with infinite scroll)
+  // Scroll to specific testimonial
   const scrollToTestimonial = (index: number) => {
     if (!scrollContainerRef.current) return;
     
     const container = scrollContainerRef.current;
-    const cardWidth = container.scrollWidth / testimonials.length;
-    const cardsPerSet = originalTestimonials.length;
+    const cards = container.querySelectorAll('.testimonial-card');
+    const targetCard = cards[index] as HTMLElement;
     
-    // Calculate the target position in the middle set
-    const targetPosition = (cardsPerSet + index) * cardWidth;
+    if (!targetCard) return;
     
+    // Calculate scroll position to center the card within the container
+    const containerWidth = container.offsetWidth;
+    const cardLeft = targetCard.offsetLeft;
+    const cardWidth = targetCard.offsetWidth;
+    const scrollLeft = cardLeft - (containerWidth / 2) + (cardWidth / 2);
+    
+    // Scroll within the container only (does not affect page scroll)
     container.scrollTo({
-      left: targetPosition,
+      left: scrollLeft,
       behavior: 'smooth'
     });
   };
 
-  // Auto-rotate testimonials (works with infinite scroll)
+  // Initialize scroll detection and auto-rotate testimonials
   useEffect(() => {
-    const interval = setInterval(() => {
-      const nextIndex = (currentIndex + 1) % originalTestimonials.length;
-      scrollToTestimonial(nextIndex);
-    }, 4000);
+    // Set initial active card based on scroll position
+    handleScroll();
 
-    return () => clearInterval(interval);
-  }, [currentIndex, originalTestimonials.length]);
+    const startAutoRotate = () => {
+      autoRotateRef.current = setInterval(() => {
+        setCurrentIndex((prevIndex) => {
+          const nextIndex = (prevIndex + 1) % testimonials.length;
+          scrollToTestimonial(nextIndex);
+          return nextIndex;
+        });
+      }, 4000);
+    };
 
-  // Initialize scroll position to the middle set for infinite scroll
-  useEffect(() => {
-    if (scrollContainerRef.current) {
-      const container = scrollContainerRef.current;
-      const cardWidth = container.scrollWidth / testimonials.length;
-      const cardsPerSet = originalTestimonials.length;
-      
-      // Start in the middle set
-      container.scrollLeft = cardsPerSet * cardWidth;
-    }
-  }, []);
+    startAutoRotate();
+
+    return () => {
+      if (autoRotateRef.current) {
+        clearInterval(autoRotateRef.current);
+      }
+    };
+  }, [testimonials.length]);
 
   return (
     <section id="testimonials" className="testimonials-section">
@@ -142,7 +129,7 @@ export default function Testimonials() {
         </div>
         
         <div 
-          className={`testimonials-scroll-container ${isTransitioning ? 'transitioning' : ''}`}
+          className="testimonials-scroll-container"
           ref={scrollContainerRef}
           onScroll={handleScroll}
         >
@@ -166,7 +153,7 @@ export default function Testimonials() {
         </div>
         
         <div className="testimonials-dots">
-          {originalTestimonials.map((_, index) => (
+          {testimonials.map((_, index) => (
             <button
               key={index}
               className={`testimonial-dot ${index === currentIndex ? 'testimonial-dot--active' : ''}`}

@@ -58,7 +58,7 @@ export default function ChallengesStatement() {
 
       // Determine which card should be expanded
       const cardElements = node.querySelectorAll('[data-card-index]');
-      let closestCardIndex = -1;
+      let closestCardIndex = expandedCardIndex; // Preserve current state as default
       let closestDistance = Infinity;
 
       cardElements.forEach((cardElement, index) => {
@@ -73,7 +73,10 @@ export default function ChallengesStatement() {
         }
       });
 
-      setExpandedCardIndex(closestCardIndex);
+      // Only update if we found a card in view, otherwise keep the current state
+      if (closestCardIndex !== -1) {
+        setExpandedCardIndex(closestCardIndex);
+      }
     };
 
     update();

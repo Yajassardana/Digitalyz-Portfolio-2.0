@@ -144,7 +144,7 @@ export default function NavBar({ introShown = true }: NavBarProps) {
 
         {/* Mobile: Collapsible menu */}
         {isMenuOpen && (
-          <div className="md:hidden mt-3 rounded-md p-3 bg-[#1d1c1b] text-[#ffffeb] shadow-sm ring-1 ring-[#2a2927]">
+          <div className="md:hidden mt-3 rounded-md p-3 bg-[#ffffeb] text-[#1d1c1b] shadow-sm ring-1 ring-[#e5e5d7]/60">
             <ul className="flex flex-col gap-3 text-sm font-medium">
               <li>
                 <a href="#who-we-are" onClick={handleLinkClick} className="block px-1 py-1 hover:opacity-90">
