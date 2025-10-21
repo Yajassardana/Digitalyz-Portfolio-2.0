@@ -20,7 +20,7 @@ export default function FinalSection() {
       <div className="w-full max-w-7xl mx-auto flex flex-col md:flex-row items-start justify-between gap-12">
         {/* Left: Logo + headline */}
         <div className="flex flex-col gap-8 md:gap-10 -ml-1 sm:-ml-2 md:-ml-4 lg:-ml-8 -translate-y-1 sm:-translate-y-2 md:-translate-y-3 lg:-translate-y-4 transition-transform">
-          <div className="w-[260px] md:w-[320px]">
+          <div className="w-[320px] md:w-[400px]">
             <Image
               src="/assets/Digitalyz Logo.svg"
               alt="Digitalyz logo"
@@ -29,7 +29,7 @@ export default function FinalSection() {
               priority
             />
           </div>
-          <h2 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl xl:text-7xl leading-tight font-medium max-w-2xl" style={{ color: '#ffffeb' }}>
+          <h2 className="text-2xl sm:text-3xl md:text-4xl lg:text-5xl xl:text-6xl leading-tight font-medium max-w-2xl" style={{ color: '#ffffeb' }}>
             Partner with a developer studio that is as ambitious as you are.
           </h2>
         </div>
