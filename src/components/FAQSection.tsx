@@ -35,7 +35,7 @@ const FAQS: FaqItem[] = [
   {
     question: "What tech stack do you typically use?",
     answer:
-      "We’re stack-agnostic. But most projects involve React, Next.js, Node.js, Python, PostgreSQL, Firebase, AWS, and Vercel. We adapt based on product needs.",
+      "We're technology-agnostic. But most projects involve React, Next.js, Node.js, Python, PostgreSQL, Firebase, AWS, and Vercel. We adapt based on product needs.",
   },
 ];
 

@@ -22,16 +22,16 @@ export default function WhoWeAre() {
             </h2>
             <ul className="space-y-3">
               <li className="text-sm sm:text-base md:text-lg font-medium uppercase tracking-wide" style={{ color: '#1d1c1b' }}>
-                Backend & API Architecture
+              Scalable Backend Systems
               </li>
               <li className="text-sm sm:text-base md:text-lg font-medium uppercase tracking-wide" style={{ color: '#1d1c1b' }}>
-                Frontend & Web Interfaces
+              Product-First Frontend Experiences
               </li>
               <li className="text-sm sm:text-base md:text-lg font-medium uppercase tracking-wide" style={{ color: '#1d1c1b' }}>
-                Product + Technical Strategy
+              Product-Led Technical Strategy
               </li>
               <li className="text-sm sm:text-base md:text-lg font-medium uppercase tracking-wide" style={{ color: '#1d1c1b' }}>
-                DevOps & Infrastructure
+              Production-Ready Infrastructure
               </li>
             </ul>
           </div>

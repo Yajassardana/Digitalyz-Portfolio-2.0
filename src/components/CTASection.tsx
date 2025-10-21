@@ -6,8 +6,9 @@ export default function CTASection() {
       <div className="max-w-7xl mx-auto">
         {/* Heading and subheading */}
         <div className="max-w-3xl">
-          <h2 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl xl:text-7xl leading-tight font-medium tracking-tight uppercase" style={{ color: '#1d1c1b' }}>Help Us <span className="text-blue-500 whitespace-nowrap">Catch Your Vision</span></h2>
-          <p className="mt-3 sm:mt-4 text-base sm:text-lg md:text-xl opacity-90" style={{ color: '#1d1c1b' }}>Schedule a call with us — let's discuss your vision.</p>
+          <h2 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl xl:text-7xl leading-tight font-medium tracking-tight uppercase" style={{ color: '#1d1c1b' }}> GOT QUESTIONS? <span className="text-blue-500 whitespace-nowrap">LET'S TALK</span></h2>
+          <p className="mt-3 sm:mt-4 text-base sm:text-lg md:text-xl opacity-90" style={{ color: '#1d1c1b' }}>Book a 30-minute discovery call to discuss your product roadmap and technical needs.
+          </p>
         </div>
 
         {/* Cal.com embed */}

@@ -22,7 +22,7 @@ export default function ChallengesStatement() {
       {
         heading: "Hiring is Hard",
         body:
-        "Building an in-house team takes time, budget, and luck. Finding engineers who are senior, full-stack, and product-minded? Even harder."
+        "Hiring senior engineers takes 6+ months and $200k+ in recruiting costs. Finding ones who think like founders? Nearly impossible."
       },
       {
         heading: "Product and Engineering Don’t Always Speak the Same Language",
@@ -30,7 +30,7 @@ export default function ChallengesStatement() {
         "You know what you want to build — but translating that into scalable systems can be messy. The gap between vision and implementation slows everything down."
       },
       {
-        heading: "Integrations Turn Messy, Fast",
+        heading: "Complexity Compounds Fast",
         body:
         "As your product grows, so does the complexity — APIs, data pipelines, infra, monitoring, security. Every new layer adds friction if it’s not architected right from the start."
       },

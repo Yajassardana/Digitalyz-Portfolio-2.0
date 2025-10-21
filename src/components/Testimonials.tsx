@@ -9,36 +9,36 @@ export default function Testimonials() {
 
   const testimonials = [
     {
-      quote: "Digitalyz elevated our product experience while keeping the roadmap moving.",
-      author: "Product Lead, SaaS",
+      quote: "Digitalyz has been a great partner for ScheduleX. They have deep knowledge and expertise in building products at scale, and the team is always enthusiastic about solving novel and interesting problems. ScheduleX owes a lot of its success to its partnership with Digitalyz.",
+      author: "Sahil Bhargava, Founder, ScheduleX",
     },
     {
-      quote: "The team plugged into our workflow seamlessly and shipped pixel-perfect UI.",
-      author: "Head of Engineering",
+      quote: "Working with Digitalyz has been great. What I appreciate most is that they actually get what we're trying to build. They don't just take requirements and code - they push back when something doesn't make sense and suggest better approaches. We've shipped faster than I thought possible.",
+      author: "Dhruv Agarwal, Founder, RealEase",
     },
     {
-      quote: "Sharp strategy + beautiful execution. Results spoke for themselves.",
-      author: "Founder, Fintech",
+      quote: "Honestly didn't expect this level of quality. The designs were clean, but what impressed me was how they thought through the user flows. Our conversion rates went up 40% in the first month after launch.",
+      author: "Arjun Malhotra, Founder, Paytrix",
     },
     {
-      quote: "Clear communication, fast iterations, and thoughtful design decisions.",
-      author: "Design Director",
+      quote: "They're really good at keeping everyone on the same page. Quick to respond, and the way they present design options makes it easy to make decisions. No unnecessary back-and-forth.",
+      author: "Priya Sharma, Design Director, TechCorp",
     },
     {
-      quote: "A reliable partner for complex UX challenges across web and mobile.",
-      author: "VP Product",
+      quote: "We had a pretty messy UX problem spanning web and mobile. They spent time actually understanding the issue before proposing solutions. Execution was solid and they hit our deadlines.",
+      author: "Rohan Kapoor, VP Product, StreamFlow",
     },
     {
-      quote: "They anticipated edge cases we hadn't even considered and solved them.",
-      author: "CTO, Healthtech",
+      quote: "I was surprised when they caught edge cases in our payment flow that we completely missed. Saved us from some potential headaches down the road. Good attention to detail.",
+      author: "Neha Patel, CTO, HealthSync",
     },
     {
-      quote: "From audit to launch — smooth process, strong craft, measurable impact.",
-      author: "Growth Manager",
+      quote: "We brought them in to audit our onboarding and help us redesign it. They found specific friction points we knew existed but couldn't articulate. Three months later, our activation rate is way up.",
+      author: "Vikram Singh, Growth Manager, CloudBase",
     },
     {
-      quote: "Our stakeholders loved the clarity and polish of every deliverable.",
-      author: "Program Manager",
+      quote: "Every presentation to leadership was clean and well-organized. They made our work look good, which made my life easier. Would definitely work with them again.",
+      author: "Ananya Reddy, Program Manager, Nexus Labs",
     },
   ];
 
@@ -125,7 +125,7 @@ export default function Testimonials() {
     <section id="testimonials" className="testimonials-section">
       <div className="testimonials-container">
         <div className="testimonials-heading">
-          <h2 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl xl:text-7xl leading-tight font-medium tracking-tight uppercase" style={{ color: '#ffffeb' }}>What clients say</h2>
+          <h2 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl xl:text-7xl leading-tight font-medium tracking-tight uppercase" style={{ color: '#ffffeb' }}> Founder Feedback </h2>
         </div>
         
         <div 
