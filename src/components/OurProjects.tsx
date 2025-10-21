@@ -10,25 +10,25 @@ export default function OurProjects() {
       title: "ScheduleX",
       image: "/assets/ScheduleX.png",
       href: "https://schedulex.ai",
-      description: "ScheduleX is an AI-powered scheduling platform built for private K–12 schools in the US - where legacy SIS systems fell short. Built entirely by us, it replaces months of manual work with conflict-free, optimized schedules in seconds.",
+      description: "An AI-powered scheduling platform for private K–12 schools in the US. We built the entire product—transforming months of manual scheduling into seconds.",
     },
     {
       title: "Green Portfolio",
       image: "/assets/GreenPortfolio.png",
       href: "https://greenportfolio.co/",
-      description: "A robust investment tech platform built to simplify wealth creation for retail and HNI investors. Users can seamlessly invest in PMS, AIFs, and Smallcases, track performance, explore strategies, and access expert-curated insights—all from a single interface.",
+      description: "A unified investment platform consolidating PMS, AIFs, and Smallcases into one seamless experience for retail and HNI investors.",
     },
     {
       title: "Suraag Capital",
       image: "/assets/Suraag2.png",
       href: "https://www.suraagcapital.com/",
-      description: "We serve as the tech backbone for Suraag Capital, architecting scalable data pipelines and AI-powered research engines for public-market investing",
+      description: "Scalable data pipelines and AI-powered research engines built for a public-market investment firm.",
     },
     {
       title: "RealEase",
       image: "/assets/RealEase-2.webp",
       href: "https://www.example.com/",
-      description: "We built a unified platform for RealEase to help real estate owners manage property data and legal documentation with ease. From smart uploads to centralized dashboards and secure sharing, the platform reduces legal friction and boosts operational clarity.",
+      description: "A platform that helps real estate owners manage property data and legal documentation—reducing friction and boosting operational clarity.",
     },
   ], []);
 
@@ -85,7 +85,7 @@ export default function OurProjects() {
       <div className="relative">
         {/* Sticky viewport holding the active card */}
         <div className="sticky top-0 min-h-screen grid place-items-center px-6" style={{ backgroundColor: backgrounds[activeIndex] }}>
-          <div className="max-w-6xl w-full mx-auto py-16 md:py-24">
+          <div className="max-w-6xl w-full mx-auto py-8 md:py-16 lg:py-24">
             <header className="w-full flex justify-center">
               <h2 className="mt-4 md:mt-6 mb-20 md:mb-28 text-center text-3xl sm:text-4xl md:text-5xl lg:text-6xl xl:text-7xl leading-tight font-medium">OUR WORK</h2>
             </header>
