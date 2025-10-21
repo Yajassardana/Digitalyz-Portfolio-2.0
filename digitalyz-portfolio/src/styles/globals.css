@@ -36,7 +36,6 @@ body {
 
 html {
   scroll-behavior: smooth;
-  scroll-snap-type: y proximity;
   scroll-padding-top: 80px;
   -webkit-overflow-scrolling: touch;
 }
@@ -77,14 +76,6 @@ html {
   }
 }
 
-/* Scroll snap utilities */
-.snap-start {
-  scroll-snap-align: start;
-}
-
-.snap-always {
-  scroll-snap-stop: always;
-}
 
 /* Sticky CTA - animation removed to prevent oscillation */
 /* @keyframes stickycta-pulse {

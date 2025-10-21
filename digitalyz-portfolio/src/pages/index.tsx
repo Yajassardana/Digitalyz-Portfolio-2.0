@@ -57,31 +57,31 @@ export default function Home() {
   return (
     <div id="page-root" className="min-h-screen">
       <NavBar introShown={showNav} />
-      <div data-theme="dark" className="min-h-screen snap-start">
+      <div data-theme="dark" className="min-h-screen">
         <HeroSection onIntroComplete={() => setShowNav(true)} />
       </div>
-      <div data-theme="light" className="snap-start">
+      <div data-theme="light">
         <WhoWeAre />
       </div>
-      <div data-theme="dark" className="snap-start">
+      <div data-theme="dark">
         <ChallengesStatement />
       </div>
-      <div data-theme="light" className="snap-start">
+      <div data-theme="light">
         <BuildItLikeOurs />
       </div>
-      <div data-theme="dark" className="snap-start">
+      <div data-theme="dark">
         <OurProjects />
       </div>
-      <div data-theme="light" className="snap-start">
+      <div data-theme="light">
         <FAQSection />
       </div>
-      <div data-theme="dark" className="snap-start">
+      <div data-theme="dark">
         <Testimonials />
       </div>
-      <div data-theme="light" className="snap-start">
+      <div data-theme="light">
         <CTASection />
       </div>
-      <div data-theme="dark" className="snap-start">
+      <div data-theme="dark">
         <FinalSection />
       </div>
       <Footer />
