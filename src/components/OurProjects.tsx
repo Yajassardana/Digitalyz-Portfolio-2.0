@@ -167,13 +167,13 @@ export default function OurProjects() {
         </div>
 
         {/* Scroll steps placed after sticky so distance is consumed while pinned */}
-        {/* Consistent scroll distance for all projects */}
+        {/* Consistent scroll distance for projects with faster last project */}
         <div aria-hidden className="pointer-events-none">
           {/* Initial hold time for first project */}
           <div className="h-[100vh]" />
-          {/* Then consistent transitions between projects */}
+          {/* Consistent transitions between projects */}
           {projects.map((_, idx) => (
-            <div key={idx} data-step={idx} className="h-[100vh]" />
+            <div key={idx} data-step={idx} className={idx === projects.length - 1 ? "h-[50vh]" : "h-[100vh]"} />
           ))}
         </div>
       </div>
