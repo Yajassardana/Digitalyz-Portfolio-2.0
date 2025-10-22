@@ -52,7 +52,10 @@ export default function OurProjects() {
       const viewportH = window.innerHeight || 1;
       const sectionTop = window.scrollY + rect.top;
       const centerY = window.scrollY + viewportH * 0.5;
-      const raw = (centerY - sectionTop) / viewportH;
+      
+      // Add offset so first project has hold time before transitions start
+      const holdOffset = viewportH; // Give first project full viewport of hold time
+      const raw = (centerY - sectionTop - holdOffset) / viewportH;
       const clamped = Math.max(0, Math.min(stepCount - 1, raw));
       
       setActiveIndex((prev) => {
@@ -164,12 +167,13 @@ export default function OurProjects() {
         </div>
 
         {/* Scroll steps placed after sticky so distance is consumed while pinned */}
-        {/* Extra hold time for first project, then standard transitions */}
+        {/* Consistent scroll distance for all projects */}
         <div aria-hidden className="pointer-events-none">
-          {/* First project gets extra hold time */}
+          {/* Initial hold time for first project */}
           <div className="h-[100vh]" />
-          {projects.slice(0, -1).map((_, idx) => (
-            <div key={idx} data-step={idx} className="h-[150vh]" />
+          {/* Then consistent transitions between projects */}
+          {projects.map((_, idx) => (
+            <div key={idx} data-step={idx} className="h-[100vh]" />
           ))}
         </div>
       </div>

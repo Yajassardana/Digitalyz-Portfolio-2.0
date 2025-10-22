@@ -140,7 +140,7 @@ export default function FAQSection() {
       <div className="max-w-7xl mx-auto">
         {/* Heading */}
         <h2 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl xl:text-7xl leading-tight font-medium tracking-tight uppercase select-none mb-8" style={{ color: '#1d1c1b' }}>
-          FAQ'S
+          QUESTIONS ANSWERED
         </h2>
 
         {/* List with subtle separators between items */}
