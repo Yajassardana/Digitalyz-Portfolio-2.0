@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState, useEffect, useRef } from "react";
 import Image from "next/image";
 
 type NavBarProps = {
@@ -7,6 +7,7 @@ type NavBarProps = {
 
 export default function NavBar({ introShown = true }: NavBarProps) {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
+  const navRef = useRef<HTMLDivElement>(null);
 
   const handleLinkClick = (e: React.MouseEvent<HTMLAnchorElement>) => {
     const href = e.currentTarget.getAttribute('href');
@@ -33,6 +34,23 @@ export default function NavBar({ introShown = true }: NavBarProps) {
     });
   };
 
+  // Close menu when clicking outside
+  useEffect(() => {
+    const handleClickOutside = (event: MouseEvent) => {
+      if (navRef.current && !navRef.current.contains(event.target as Node)) {
+        setIsMenuOpen(false);
+      }
+    };
+
+    if (isMenuOpen) {
+      document.addEventListener('mousedown', handleClickOutside);
+    }
+
+    return () => {
+      document.removeEventListener('mousedown', handleClickOutside);
+    };
+  }, [isMenuOpen]);
+
   return (
     <nav
       className={
@@ -45,6 +63,7 @@ export default function NavBar({ introShown = true }: NavBarProps) {
       }
     >
       <div
+        ref={navRef}
         className={
           "max-w-6xl mx-auto transition-transform duration-1000 ease-[cubic-bezier(0.22,1,0.36,1)] " +
           (introShown ? "translate-y-0" : "-translate-y-3")
