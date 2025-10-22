@@ -56,10 +56,11 @@ export default function ChallengesStatement() {
       const raw = (viewportHeight - rect.top) / totalScrollable;
       setProgress(clamp01(raw));
 
-      // Determine which card should be expanded
+      // Determine which card should be expanded with hysteresis to prevent rapid switching
       const cardElements = node.querySelectorAll('[data-card-index]');
       let closestCardIndex = expandedCardIndex; // Preserve current state as default
       let closestDistance = Infinity;
+      const hysteresisThreshold = 50; // pixels
 
       cardElements.forEach((cardElement, index) => {
         const cardRect = cardElement.getBoundingClientRect();
@@ -67,14 +68,19 @@ export default function ChallengesStatement() {
         const viewportCenter = viewportHeight / 2;
         const distance = Math.abs(cardCenter - viewportCenter);
 
-        if (distance < closestDistance && cardRect.top < viewportHeight && cardRect.bottom > 0) {
+        // Add hysteresis: only switch if significantly closer or if current card is far from center
+        const currentCardElement = cardElements[expandedCardIndex];
+        const shouldSwitch = expandedCardIndex === -1 || 
+          (currentCardElement && Math.abs(currentCardElement.getBoundingClientRect().top + currentCardElement.getBoundingClientRect().height / 2 - viewportCenter) > hysteresisThreshold);
+
+        if (distance < closestDistance && cardRect.top < viewportHeight && cardRect.bottom > 0 && shouldSwitch) {
           closestDistance = distance;
           closestCardIndex = index;
         }
       });
 
-      // Only update if we found a card in view, otherwise keep the current state
-      if (closestCardIndex !== -1) {
+      // Only update if we found a card in view and it's different from current, otherwise keep the current state
+      if (closestCardIndex !== -1 && closestCardIndex !== expandedCardIndex) {
         setExpandedCardIndex(closestCardIndex);
       }
     };
@@ -183,7 +189,7 @@ function MobileCard({ card, index, isExpanded }: { card: CardItem; index: number
     <div
       ref={ref}
       data-card-index={index}
-      className="relative transition-all duration-500 ease-out"
+      className="relative transition-all duration-700 ease-[cubic-bezier(0.22,1,0.36,1)]"
       style={{
         backgroundColor,
         minHeight: isExpanded ? 'auto' : '120px',
@@ -194,23 +200,24 @@ function MobileCard({ card, index, isExpanded }: { card: CardItem; index: number
     >
       {/* Number */}
       <div 
-        className="absolute top-8 left-6 text-2xl font-light transition-opacity duration-300"
+        className="absolute top-8 left-6 text-2xl font-light transition-all duration-500 ease-[cubic-bezier(0.22,1,0.36,1)]"
         style={{ 
           color: numberColor,
-          opacity: isExpanded ? 1 : 0.7
+          opacity: isExpanded ? 1 : 0.7,
+          transform: isExpanded ? 'translateY(0)' : 'translateY(-4px)'
         }}
       >
         {String(index + 1).padStart(2, '0')}
       </div>
       
       {/* Content */}
-      <div className="transition-all duration-500 ease-out">
+      <div className="transition-all duration-700 ease-[cubic-bezier(0.22,1,0.36,1)]">
         <h3 
-          className="text-3xl font-bold leading-tight transition-all duration-500"
+          className="text-3xl font-bold leading-tight transition-all duration-700 ease-[cubic-bezier(0.22,1,0.36,1)]"
           style={{ 
             color: textColor,
             marginBottom: isExpanded ? '16px' : '0px',
-            transform: isExpanded ? 'translateY(0)' : 'translateY(8px)',
+            transform: isExpanded ? 'translateY(0)' : 'translateY(4px)',
             width: '100%',
           }}
         >
@@ -233,11 +240,12 @@ function MobileCard({ card, index, isExpanded }: { card: CardItem; index: number
         </h3>
         
         <div 
-          className="transition-all duration-500 ease-out overflow-hidden"
+          className="transition-all duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] overflow-hidden"
           style={{
             maxHeight: isExpanded ? '200px' : '0px',
             opacity: isExpanded ? 1 : 0,
-            transform: isExpanded ? 'translateY(0)' : 'translateY(-10px)',
+            transform: isExpanded ? 'translateY(0)' : 'translateY(-8px)',
+            transitionDelay: isExpanded ? '100ms' : '0ms',
           }}
         >
           <p 
